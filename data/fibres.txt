@@ -1,0 +1,4 @@
+2 {'profiles': 29, 'fillings': 219} exceptions {} gap 0
+3 {'profiles': 69, 'fillings': 2167} exceptions {(1, 4): -1, (4, 1): 1} gap 3
+4 {'profiles': 133, 'fillings': 22302} exceptions {(1, 5): -4, (2, 4): -2, (4, 2): 2, (5, 1): 4} gap 20
+5 {'profiles': 230, 'fillings': 244810} exceptions {(1, 6): -10, (2, 5): -8, (3, 4): -3, (4, 3): 3, (5, 2): 8, (6, 1): 10} gap 77

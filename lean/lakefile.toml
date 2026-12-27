@@ -1,0 +1,6 @@
+name = "wilfFlags"
+version = "0.1.0"
+defaultTargets = ["Wilf"]
+[[lean_lib]]
+name = "Wilf"
+weakLeanArgs = ["-j1"]

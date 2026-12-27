@@ -1,0 +1,948 @@
+% Standalone research manuscript. Run tectonic manuscript.tex.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[inner=25mm,outer=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Monotone low tails in 010-avoiding inversion sequences},
+  pdfauthor={Jing Wang},
+  pdfkeywords={inversion sequences, pattern avoidance, Wilf equivalence, occurrence distributions}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Sg}{\mathcal S}
+\newcommand{\I}{\mathrm I}
+\newcommand{\D}{\mathrm D}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\C}[2]{\binom{#1}{#2}}
+\newcommand{\inc}[2]{\nabla_{#1}#2}
+\newcommand{\Yildirim}{Y{\i}ld{\i}r{\i}m}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi.org/#1}}}
+\DeclareMathOperator{\red}{red}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\title{Monotone low tails in $010$-avoiding\\inversion sequences}
+\author{Jing Wang\\[3pt]
+\small North China Electric Power University\\
+\small\href{mailto:220261020419@ncepu.edu.cn}{\texttt{220261020419@ncepu.edu.cn}}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare an increasing and a decreasing tail of $k$ distinct letters below a finite family of high prefixes, at least one of which avoids $010$. On $010$-avoiding inversion sequences, the two families are Wilf equivalent exactly for $k\le2$, and strongly Wilf equivalent exactly for $k=1$. The first difference of avoidance counts is a prefix factor times a polynomial in $k$. The first difference of occurrence distributions comes two, three or four positions after the first possible occurrence. We give a test on a single prefix and a finite formula for families. The input to the formula is independent of $k$. At those first separating lengths, the difference of the power sums of any fixed real order greater than one increases strictly with $k$. An infinite family shows exactly how the second moment can fail. For arbitrary nondecreasing position bounds we determine the first separating lengths for avoidance and first moments, allowing infinity. On a fixed alphabet a finite overlap table decides ordinary equivalence, and a separate test decides strong equivalence for a single prefix.
+\end{abstract}
+
+\noindent{\small\textbf{Keywords.} Inversion sequences, pattern avoidance, Wilf equivalence, occurrence distributions, monotone tails.\par}
+\noindent{\small\textbf{2020 Mathematics Subject Classification.} 05A05, 05A15.\par}
+
+\section{Introduction}\label{sec:intro}
+An \emph{inversion sequence} of length $n$ is a word $e=e_1\cdots e_n$ of nonnegative integers satisfying $0\le e_i<i$ for $1\le i\le n$. Classical pattern avoidance in inversion sequences was introduced by Corteel, Martinez, Savage and Weselcouch~\cite{corteel} and Mansour and Shattuck~\cite{mansour}, and has since become an active area of enumerative combinatorics. In particular, inversion sequences avoiding $010$ (which we call \emph{clean} words) form a structured ambient class whose paired pattern avoidances have been studied extensively; see, for instance, Yan and Lin~\cite{yan} and Testart~\cite{testart} for length-three patterns.
+
+For permutations, Backelin, West and Xin~\cite{bwx} proved that replacing an increasing prefix by a decreasing one of the same length preserves Wilf equivalence for arbitrary tail length, and Krattenthaler~\cite{kratt} gave a growth-diagram proof via fillings of Ferrers shapes. For unrestricted inversion sequences, Hong and Li~\cite[Conjecture~20]{hong} raised the Wilf equivalence of $3012$ and $3201$, and Callan, Jel\'{\i}nek and Mansour~\cite[Corollary~16 and Example~18]{cjm} applied Ferrers-filling methods to establish the single-pattern equivalences $3012\sim 3210\sim 3201$ and $2201\sim 2210$ (and more generally arbitrary monotone tails under conservative restrictions). Turning to joint avoidance with $010$, \Yildirim~\cite{yildirim} enumerated eight length-four patterns on $010$-avoiding inversion sequences and listed six candidate Wilf-equivalent pairs, including $(3012,3201)$. In the complete length-four classification on $010$-avoiding inversion sequences~\cite{wang}, five of those six pairs were shown to be Wilf equivalent, while the unrestricted chain $3012\sim 3210\sim 3201$ splits into $3201\sim 3210$ and the singleton $3012$, with $A_{12}(3012)-A_{12}(3201)=3$ as the first ordinary discrepancy.
+
+Understanding why this splitting occurs and generalizing it beyond length four presents several obstacles. Because $010$ alone is not a conservative restriction in the sense of~\cite{cjm}, the unrestricted equivalence machinery breaks down. Once the high prefix is allowed to be an arbitrary finite family $\R$ of clean patterns (possibly of different lengths) and the monotone low tail has arbitrary length $k$, finite enumeration is no longer available: one must separate \emph{outer} high occurrences from \emph{nested} ones, control competing thresholds across multiple marked blocks, and analyze nonadjacent repetitions whose block-expansion weights break symmetry. Furthermore, passing from standard inversion sequences ($e_i<i$) to arbitrary positive nondecreasing position bounds ($e_i<\beta_i$) introduces flat plateaux where separation can be delayed indefinitely or triggered later by a transition through a newly available letter. On the distributional side, strong Wilf equivalence separates earlier than ordinary avoidance, and individual moments---such as the second moment---can vanish accidentally even at the first separating length.
+
+In this paper, we resolve these questions in full generality without fixing pattern length. For any nonempty finite family $\R$ of clean patterns and any tail length $k\ge1$, we compare the families $P_k=\R\ominus I_k$ and $Q_k=\R\ominus D_k$ formed by attaching an increasing or decreasing tail of $k$ distinct letters strictly below $\R$. On standard $010$-avoiding inversion sequences $C_n$, we prove that $P_k$ and $Q_k$ are Wilf equivalent if and only if $k\le2$, and strongly Wilf equivalent if and only if $k=1$ (Theorem~\ref{th:class}), with explicit closed formulas for the first avoidance and first-moment discrepancies. We determine the exact first length of distributional separation $n_*=n_0+\delta$ with $\delta\in\{2,3,4\}$ (Theorem~\ref{th:first}) and derive a finite formula for the entire signed discrepancy polynomial $E_{n_*}(q)$ from prefix tables independent of $k$ (Theorem~\ref{th:expansion}). From this formula we establish strict monotonicity and divergence in $k$ of the $r$th power-sum gap for every real $r>1$ (Theorem~\ref{th:mom}) and completely characterize the second-moment failures for constant prefixes $0^h$ (Corollary~\ref{cor:constant}). We then extend the ordinary and first-moment theory to arbitrary positive nondecreasing position bounds (Theorems~\ref{th:flag} and~\ref{th:all}), obtain a finite overlap criterion for ordinary equivalence on a fixed alphabet (Corollary~\ref{cor:profile}), establish the pre-window distribution tests (Theorem~\ref{th:early}) and a complete single-prefix strong criterion on a fixed alphabet (Theorem~\ref{th:fixed}), and determine the first strong separation for every pair in the structured chain $\R\ominus D_{t-k}\ominus I_k$ for a single prefix (Theorem~\ref{th:pairs}).
+
+The paper is organized as follows. Section~\ref{sec:main} introduces the notation and states our main results on $C_n$ (Theorems~\ref{th:class}--\ref{th:mom} and Corollary~\ref{cor:chain}). Section~\ref{sec:structure} develops the tight-occurrence, marked-block refilling, and nesting tools, proves the singleton offset test~\eqref{eq:single}, derives the finite prefix formula (Theorem~\ref{th:expansion}), and deduces the moment consequences and Corollary~\ref{cor:constant}. Section~\ref{sec:local_outer} carries out the local two-block calculation and proves the outer distribution lemma. Section~\ref{sec:ordinary_all} treats avoidance and first moments under arbitrary nondecreasing bounds (Theorems~\ref{th:flag} and~\ref{th:all}), completes the proof of Theorem~\ref{th:class}, and establishes the fixed-alphabet overlap criterion (Corollary~\ref{cor:profile}). Section~\ref{sec:strong_gen} gives the pre-window distribution tests (Theorem~\ref{th:early}), the complete fixed-alphabet strong test for a single prefix (Theorem~\ref{th:fixed}), and the pairwise first strong separations within a fixed list (Theorem~\ref{th:pairs}). Section~\ref{sec:conclusion} concludes the paper.
+
+\section{Preliminaries and main results}\label{sec:main}
+A word $e=e_1\cdots e_n$ is \emph{clean} if no three positions $i<j<l$ have $e_i=e_l<e_j$. We write $C_n$ for the set of clean inversion sequences of length $n$, i.e., clean words with $0\le e_i<i$ for $1\le i\le n$, with the empty word in $C_0$. For integers $a\le b$, we write $[a,b]=\{a,a+1,\ldots,b\}$, $[a,b)=\{a,\ldots,b-1\}$, and $[d]=[1,d]$ (with real intervals explicitly indicated where used). The \emph{reduction} $\red(w)$ replaces the distinct values of $w$, in increasing order, by $0,1,\ldots$ and preserves ties. A \emph{pattern} equals its reduction. An \emph{occurrence} of a pattern is a subsequence with the prescribed reduction, counted by its set of positions.
+
+Let $\R$ be a finite set of nonempty patterns, possibly of different lengths. Since any unclean pattern has zero occurrences in every clean word, we discard unclean members of $\R$ and assume without loss of generality that $\R$ is a nonempty set of clean patterns. For patterns $\rho$ and $\sigma$ where $\sigma$ has $r$ distinct letters, write $\rho\ominus\sigma$ for the skew sum obtained by adding $r$ to every letter of $\rho$ and concatenating $\sigma$ on the right; extend this notation elementwise to sets. For $k\ge1$ put
+\[
+ I_k=0\,1\cdots(k-1),\qquad D_k=(k-1)\cdots1\,0,\qquad
+ P_k=\R\ominus I_k,\quad Q_k=\R\ominus D_k .
+\]
+For a family $T$ let $X_T$ count all its occurrences. Define
+\[
+ F_{n,T}(q)=\sum_{e\in C_n}q^{X_T(e)},\quad A_n(T)=F_{n,T}(0),\quad
+ M_{n,r}(T)=\sum_{e\in C_n}X_T(e)^r \quad(r>0).
+\]
+Wilf equivalence means equality of $A_n$ for every $n\ge0$, and strong Wilf equivalence (following the terminology for inversion sequences in~\cite{auli}) means equality of $F_{n,T}$ for every $n\ge0$. For clarity about signs, we give formulas for
+\[
+ E_n(q)=F_{n,Q_k}(q)-F_{n,P_k}(q).
+\]
+Thus $-E_n(0)=A_n(P_k)-A_n(Q_k)$, while the moment differences are in the order $Q_k$ minus $P_k$.
+
+As recalled in Section~\ref{sec:intro}, the restriction to clean words is essential: while $3012\sim3210\sim3201$ holds for unrestricted inversion sequences~\cite[Corollary~16]{cjm}, the length-four classification on $C_n$ in~\cite{wang} found a first ordinary discrepancy of three between $3012$ and $3201$. We determine what governs equivalence, the first distinguishing length, and the entire discrepancy there, without restricting pattern length.
+
+\subsection{Prefix parameters and main theorems}
+Define
+\[
+ d(\rho)=\max_{1\le i\le m}(\rho_i-i+1),\qquad
+ s(\rho)=m+d(\rho)\quad(m=|\rho|),\]
+\[
+ \mu=\min_{\rho\in\R}s(\rho),\quad n_0=\mu+2k+1,\quad N=n_0+4.
+\]
+A \emph{seed} in $\Sg_l$ is a clean word of length $l$ with an optional initial string of $-1$'s and remaining entries $0\le w_i<i$. Write $v(w)$ for the number of occurrences of $\R$ using only nonnegative positions in $w$, and set
+\[
+ U=\#\{w\in\Sg_\mu:v(w)>0\},\qquad V=\sum_{w\in\Sg_\mu}v(w).
+\]
+These two numbers play different roles. For $\R=\{021\}$ the seeds with a hit are $(-1,0,2,1)$ and $(0,0,2,1)$, so $U=2$ and $V=3$.
+
+Here and below a high or prefix occurrence means an occurrence of a member of $\R$, without any low tail. Before each position take the maximum of the minimum letters of all prefix occurrences completed so far. This is the \emph{threshold}, taken to be $-1$ when there is no occurrence. Mark a nonnegative entry strictly below its threshold. Call a prefix occurrence \emph{outer} if it uses no mark and \emph{nested} otherwise. Define
+\begin{equation}\label{eq:offset}
+ \delta=\min\bigl(\{4\}\cup
+ \{j\in\{2,3\}:\text{some }w\in\Sg_{\mu+j}\text{ has a nested occurrence}\}\bigr).
+\end{equation}
+The test involves only the prefix family. The following functions of the tail length use the convention $\C ab=0$ if $0\le a<b$.
+\[
+ G(k)=2\C{k+2}6+3\C{k+2}5,\qquad
+ H(k)=G(k)+2\C{k+1}3.
+\]
+
+\begin{theorem}[Equivalence and first differences]\label{th:class}
+Both families first occur at $n_0$. There are $U$ words containing each family there, with $V$ occurrences in total. Ordinary equivalence holds if and only if $k\le2$. Strong equivalence holds if and only if $k=1$.
+
+For $k\ge2$, avoidance counts and first moments agree for $n<N$, and
+\begin{align}
+ A_N(P_k)-A_N(Q_k)&=U G(k),&
+ M_{N,1}(Q_k)-M_{N,1}(P_k)&=V H(k). \label{eq:gaps}
+\end{align}
+In particular, the first ordinary separation for $k\ge3$ is $N$.
+\end{theorem}
+
+\begin{theorem}[First distributional separation]\label{th:first}
+For $k\ge2$ the first length with $E_n\ne0$ is $n_*=n_0+\delta$. For a single prefix $\rho$ of length $m$, put $a=\min\{i:\rho_i=0\}$, $z=\#\{i:\rho_i=0\}$, and
+\[
+ d_-=\max_{i<a}(\rho_i-i+1),\qquad \max\varnothing=-2
+ \quad\text{in this definition}.
+\]
+Use the first applicable line in the following test.
+\begin{equation}\label{eq:single}
+\delta=\begin{cases}
+2 &\rho_m=0,\ z=1,\\
+3 &a=m-1,\ \text{or }\rho_m\text{ is the unique }1
+                  \text{ and } z\le d(\rho)-d_-,\\
+4 &\text{otherwise}.
+\end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Distribution and moments]\label{th:mom}
+The polynomial $E_{n_*}$ is given by the finite sum in \eqref{eq:full}. It uses only prefix data from seeds of lengths at most $\mu+4$, independent of $k$. For every fixed real $r>1$ the function
+\[
+ k\longmapsto M_{n_*,r}(Q_k)-M_{n_*,r}(P_k),\qquad k\ge2,
+\]
+is strictly increasing and tends to $+\infty$. Here $n_*$ varies with $k$. If $\delta<4$ all these differences are positive. If $\delta=4$ a given moment can fail at most once. Equation~\eqref{eq:square} is an exact test for the second moment.
+\end{theorem}
+
+\subsection{Classification of structured tail chains}\label{sec:family}
+For fixed $t\ge2$ consider the $t$ families
+\[
+ T_{t,k}=\R\ominus D_{t-k}\ominus I_k,\qquad 1\le k\le t,
+\]
+where $D_0$ is empty. The first member is $\R\ominus D_t$.
+\begin{corollary}\label{cor:chain}
+There are exactly $t-1$ ordinary classes and $t$ strong classes among these families. The only ordinary merger is $k=1,2$. All unequal ordinary pairs first separate at $\mu+2t+5$. At this same length the first moment distinguishes every pair, and no earlier first moment distinguishes any pair.
+\end{corollary}
+\begin{proof}
+Adjoining $D_j$ to every prefix increases $\mu$ by $2j$ and leaves $U,V$ unchanged, as proved in Lemma~\ref{lem:tight}. Use $j=t-k$ in Theorem~\ref{th:class} and compare each family to $T_{t,1}$. With $G(1)=H(1)=0$, the resulting differences are $UG(k)$ and $VH(k)$. Pascal's identity gives $G(2)=0$ and strict increase thereafter, while $H$ increases strictly from $1$ onward.
+\end{proof}
+For $\R=\{0\}$ and $t=3$, the list is $3210,3201,3012$. We recover $3201\sim3210$ and $A_{12}(3012)-A_{12}(3201)=3$. This corollary concerns a structured list of families. The classification of all length-four patterns requires other arguments as well.
+
+\section{Structural tools and the finite discrepancy formula}\label{sec:structure}
+\subsection{Tight occurrences and marked-block refilling}
+\begin{lemma}\label{lem:tight}
+Suppose a clean inversion sequence of length $l$ has a prefix occurrence with at least $s\ge1$ unused letters strictly below its minimum. Then $l\ge L_s=\mu+s+1$. At equality the word starts with $s+1$ zeros and has no letter in $[1,s]$. Delete the first $s+1$ positions, replace further zeros by $-1$ and subtract $s+1$ from positive entries. This gives a bijection to the seeds counted by $U$, preserving the number of eligible occurrences. The analogous minimum length for a seed with a prefix occurrence of minimum at least $s$ is $\mu+s$ for $s\ge0$.
+\end{lemma}
+\begin{proof}
+A nonempty inversion sequence starts with zero, and cleanness makes all zeros initial. An occurrence of $\rho$ at positions $i_j$ has letters at least $s+1+\rho_j$. Consequently $i_j\ge s+2+\rho_j$ and $l\ge i_j+m-j$. At equality a maximizing index $j$ for $d(\rho)$ forces equality throughout, so the minimum is exactly $s+1$, the unused letters below it are $1,\ldots,s$, and the occurrence ends at the last position. In particular, for $1\le t\le s+1$ we have $e_t<t\le s+1$ while $[1,s]$ is unused, forcing $e_1=\cdots=e_{s+1}=0$. In fact the occurrence uses every position from $i_j$ to the end. Every prefix of length $m\ge2$ has a maximizing index before $m$, since $1\le m-1$ and $\rho_m-m+1\le0\le\rho_1=\rho_1-1+1$. A tight occurrence of such a prefix therefore uses the last two positions.
+
+The deletion and shift now have the stated inverse. In a seed the same inequalities apply with $s$ in place of $s+1$. A minimizing pattern padded with $s+d(\rho)$ initial $-1$'s and shifted up by $s$ attains the bound. In particular $0<U\le V$.
+\end{proof}
+A letter strictly below the minimum of a high occurrence cannot have appeared before that occurrence ended if it is to appear again later. Otherwise the final high letter would close a forbidden triple with the two copies. Hence the lemma proves the first-occurrence assertion in Theorem~\ref{th:class} by appending $1,\ldots,k$ in the required order. It also proves the seed assertion used in Corollary~\ref{cor:chain}. Indeed $s(\rho\ominus D_j)=s(\rho)+2j$. In a shortest seed for the enlarged family, the high part ends at $\mu+j$ and has minimum $j$. Its final $j$ low letters must be $j-1,\ldots,0$. None can occur in the high part of the word. Thus the first $j$ positions are $-1$, and deleting them and the low tail and lowering all nonnegative entries by $j$ gives the desired correspondence, including multiplicities.
+
+\paragraph{Refilling of marked positions.}
+Thresholds never decrease. Any prefix occurrence using a mark has minimum strictly below the threshold already attained at that mark. Thus outer occurrences alone determine all thresholds. Changing marked entries while keeping them below their respective thresholds preserves the thresholds, marks and outer occurrences.
+
+A marked letter cannot occur at an unmarked position. A later equal entry would still be marked, and an earlier unmarked copy would have a larger letter between the copies when the threshold first rose past it. A marked letter cannot occur in two different maximal blocks of consecutive marks, since the separating unmarked entry is larger. The threshold is constant on each block.
+
+Fix the positions and values of all unmarked entries, the marked alphabet and the number of distinct letters per block. The possible fillings are exactly the clean blocks with pairwise disjoint supports covering that alphabet, each using only letters below its threshold. Indeed, between two equal unmarked entries all new marked entries are smaller than the second endpoint. All new entries lie below earlier letters, so their position bounds hold for any nondecreasing sequence of upper bounds. This is the decomposition used in all three proofs. In each comparison we specify which parts of these data are fixed and which are summed over.
+
+For avoidance it suffices to ask if the marked positions contain a monotone $k$-term subsequence whose maximum is below the threshold at its first position. An occurrence attaining that threshold supplies the high part. For $k=2$ the following stronger conclusion holds.
+\begin{proposition}\label{prop:two}
+Allow any predicate on nonempty high subsequences. At each position allow an arbitrary alphabet containing every strictly smaller nonnegative integer than any letter allowed at an earlier position. Swapping $01$ with $10$ below the high subsequence preserves the number of clean avoiders when the alphabets are finite.
+\end{proposition}
+\begin{proof}
+We recall the construction in~\cite{wang}. In either avoidance class each marked letter must form one run. Two copies surrounding a smaller letter would provide both tail orders, and surrounding a larger letter is forbidden. Retain the run lengths. At each run choose the greatest unused marked letter below the current threshold to avoid $01$, or the least such letter to avoid $10$. The original first $j$ runs supply at least $j$ different eligible letters by run $j$, so neither procedure gets stuck. Each choice is forced, since a more extreme available letter would appear later. The refilling argument shows that the resulting words are clean with the same retained data, and the two unique readings give inverse maps.
+\end{proof}
+For bounds $0\le e_i<b_i$ the alphabet condition is $b_i\le b_j+1$ for $i<j$. This part even permits a drop of one from any previous bound.
+
+\subsection{Nested high occurrences and the singleton offset test}
+In a seed, the earliest possible mark is at $\mu+2$. Indeed a preceding occurrence of minimum at least $1$ is necessary. If the mark is there it is $0$, with no earlier nonnegative zero. Two nonnegative marks up to $\mu+3$ must both be zero, since the intervening threshold cannot rise. Three distinct marks by $\mu+4$ would have to occupy three consecutive positions beginning with that first zero, all below the same threshold $1$. Up to $\mu+4$ there are at most three marks and at most two distinct marked letters.
+
+For a second description of~\eqref{eq:offset}, take the union of the positions of two prefix occurrences, the second using a position below the first minimum and strictly after the first occurrence. Reduce the word on this union. Let $\eta$ be the least score $s$ of any such clean union, with an empty minimum interpreted as infinity. The seed bound, and conversely padding a minimizing union by $-1$'s, give
+\[
+ \delta=\min(4,\eta-\mu).
+\]
+In particular this is a finite overlap test, even for different prefix lengths. If a full occurrence has a nested high part, the two witnessing high subsequences both lie above its low tail. Applying Lemma~\ref{lem:tight} to their union shows that its host length is at least $\eta+2k+1$. At that length every such tail occupies the last $k$ positions. The earlier word consists of $k+1$ initial zeros followed by a lifted seed of length $\eta$. The last $k$ letters are a permutation of $1,\ldots,k$.
+
+\begin{proof}[Proof of the singleton test \eqref{eq:single}]
+At offset two only a unique final minimum can be marked in the second copy. Conversely, append $0$ to a shortest seed realizing $\rho$ with minimum $1$ to replace such a minimum.
+
+Suppose the first line does not apply. A mark used at $\mu+2$ in a seed of length $\mu+3$ must be the first zero in the pattern, in its penultimate position. This case is realized by taking a shortest copy of $\rho+1$ and appending $0$ and then its old last letter, using $0$ again instead if the pattern ends in $00$.
+
+It remains to consider a mark used only at the final position. Its threshold is at most $2$. At threshold $1$ any earlier zero must follow the high witness and can only be at $\mu+2$, giving the same $00$ case. At threshold $2$ a tight witness occupies the end of the preceding $\mu+2$ positions. The mark cannot equal any earlier entry, by cleanness. Its only remaining possibility is a unique final $1$ with $z$ actual zeros in the second copy. The zeros in any clean pattern are consecutive.
+
+The witness has $d(\rho)+2$ unselected positions. If $a>1$, take $j<a$ attaining $d_-$ and put $t=\rho_j+3=j+d_-+2$. Its $j$th selected position is at least $t$. A maximizing index for $d(\rho)$ can be taken at or after $j$, as either $j$ maximizes it or a larger value occurs after the first zero. At that index tightness forces the witness levels through rank $\rho_j$ to be consecutive starting at $2$. Every entry at least $2$ in the first $t-1$ positions is therefore a witness level smaller than the $j$th one. It must occur among the first $j-1$ witness entries, since use only later would violate cleanness across the $j$th entry. The first $j$ letters of the second copy require one more distinct level at least $2$, as $\rho_j$ is a strict record. Thus the $z$ zeros come after those $t-1$ positions. At least $d_-+2$ gaps are already spent, so $z\le d(\rho)-d_-$. For $a=1$ the same inequality just counts all gaps.
+
+Conversely start with $d(\rho)+2-z$ sentinels and $\rho+2$. Insert $z$ zeros immediately before the shifted minimum run, then append $1$. The inequality gives the bounds before the insertion, and all later entries satisfy their bounds by construction. Replacing the shifted minimum run and the last letter by the inserted zeros and appended $1$ gives the nested copy.
+\end{proof}
+
+\subsection{Finite prefix formula for the first discrepancy}\label{sec:poly}
+We give the prefix tables for Theorem~\ref{th:mom}. All are independent of $k$. A sum over seeds includes multiplicities arising from different words. Write
+\[
+ \alpha_k=2\C{k+1}3-2k+2,\qquad
+ K_k(t)=G(k)(t-1)+\alpha_k(t^2-t)+(2k-2)(t^3-t^2).
+\]
+
+\paragraph{Nested occurrences.}
+For each $w\in\Sg_{\mu+\delta}$ with at least one nested occurrence let $b,c$ count its outer and nested occurrences. Let $a$ count pairs of an outer occurrence and a later nonnegative entry below its minimum. Let $i,j$ count the analogous triples using two such entries, respectively increasing and decreasing. Set
+\[
+ X=b+\ind{k=2}i,\qquad Y=b+ka+\C k2j,\qquad
+ \mathcal N_k(q)=\sum_w q^X(1-q^c)(1-q^{Y-X}).
+\]
+Here $Y>X$. Indeed $a>0$ and $i<2a$, since at most three marked positions are available (so each outer occurrence with $s\ge1$ eligible entries contributes at most $\binom{s}{2}<2s$ increasing pairs). For $\delta<4$ both $i$ and $j$ vanish.
+
+\paragraph{Tight occurrences.}
+Use all $w\in\Sg_\mu$ with $b=v(w)>0$. For every $0\le z\le\mu+1$ with $wz$ clean, let $\gamma_z$ be the number of prefix occurrences ending at the appended letter. Define
+\begin{equation}\label{eq:base}
+ \mathcal B_k(q)=\sum_w\left(K_k(q^b)-
+ q^{2b}(1-q^b)\sum_z(1-q^{\gamma_z})\right).
+\end{equation}
+
+\paragraph{Two different thresholds.}
+Use $w\in\Sg_{\mu+2}$ containing $0$ but no $1$. Let $A,B$ be the numbers of prefix occurrences with minimum $0$ and minimum at least $2$, respectively. Require $B>0$. For each $2\le z\le\mu+3$ with $wz$ clean, let $A',B'$ count the corresponding new occurrences ending at $z$. Put
+\begin{equation}\label{eq:partial}
+ \mathcal P_k(q)=\sum_{w,z}
+ \left(q^{A+B+B'}(1-q^{kB})(1-q^{A'})
+       -q^B(1-q^A)(1-q^B)(1-q^{B'})\right).
+\end{equation}
+\begin{theorem}[Finite prefix formula]\label{th:expansion}
+With the preceding notation,
+\begin{equation}\label{eq:full}
+ \boxed{\displaystyle E_{n_*}(q)=\mathcal N_k(q)+
+     \ind{\delta=4}\bigl(\mathcal B_k(q)+\mathcal P_k(q)\bigr).}
+\end{equation}
+For $\delta=2,3$ this reduces to a sum of $q^b(1-q^c)(1-q^{ka})$.
+\end{theorem}
+
+\begin{proof}
+Count first just the full occurrences with an outer high part. Lemma~\ref{lem:outer} below gives zero difference before $N$ and the two terms $\mathcal B_k+\mathcal P_k$ at $N$ if the family contains no singleton pattern. In the latter application $\delta=4$, which excludes the singleton $0$.
+
+By the union argument the nested correction at $n_*$ is zero unless $\eta=\mu+\delta$. In case of equality, a nested contribution for either orientation requires the last $k$ letters in that order. Each nested prefix in the seed contributes one such occurrence. For the increasing ending, an outer prefix has one choice entirely in the final $k$ letters. Any increasing tail using a seed entry must stay in the seed, since those entries are higher. For the decreasing ending an outer prefix can use one or two eligible seed entries and complete its tail in $\C k1$ or $\C k2$ ways. No three distinct marked seed letters are available. This gives exactly $X$ and $Y$ outer occurrences at the respective endings. Each seed therefore changes the difference by
+\[
+ (q^{Y+c}-q^Y)-(q^{X+c}-q^X)=q^X(1-q^c)(1-q^{Y-X}).
+\]
+This proves the formula.
+\end{proof}
+
+\subsection{Moment monotonicity and constant-prefix exceptions}
+In \eqref{eq:full} the terms outside $K_k$ vanish to order at least two at $q=1$ and have zero constant coefficient. Since $K_k(0)=-G(k)$ and $K'_k(1)=H(k)$, this immediately gives \eqref{eq:gaps} if $\delta=4$. For every $\delta$ we prove \eqref{eq:gaps} separately in Section~\ref{sec:ordinary}, without imposing any condition on overlaps.
+
+For a function $f$ on the nonnegative integers set $\nabla_u f(x)=f(x+u)-f(x)$. Apply the linear functional $q^j\mapsto f(j)$ to the formula. The nested term becomes
+\[
+ \sum_w\bigl(\nabla_c f(Y)-\nabla_c f(X)\bigr).
+\]
+If $f$ is strictly convex on the integers, this is positive whenever the table is nonempty and strictly increases with $k$, since $Y$ increases and $X$ never increases. For $\delta<4$ the table is nonempty by definition. Taking $f(j)=j^2$ proves separation then. At $\delta=4$, $V H(k)>0$ proves separation. Earlier lengths give equality by the same outer and nesting arguments. This proves Theorem~\ref{th:first}.
+
+For $\delta=4$ and increasing convex $f$, the only other terms that vary with $k$ are
+\[
+ \sum_w \bigl(G(k)\nabla_b f(0)+\alpha_k\nabla_b f(b)+(2k-2)\nabla_b f(2b)\bigr),
+ \qquad \sum_{w,z}\nabla_{kB}\nabla_{A'}f(A+B+B').
+\]
+Both are nondecreasing. The first is strictly increasing and unbounded if $f$ is strictly increasing, since $\alpha_2=0$, $\alpha_{k+1}-\alpha_k=2\C{k+1}2-2>0$ and $G$ increases strictly. Taking $f(j)=j^r$, $r>1$, also gives divergence for $\delta<4$ because $\nabla_c f(Y)\to\infty$. This proves Theorem~\ref{th:mom}.
+
+For $\delta=4$ write $D_2=M_{N,2}(Q_k)-M_{N,2}(P_k)$. Using the same three tables in their order of definition gives the exact test
+\begin{align}
+ D_2&=2\sum_{\rm nested}c(Y-X)
+       +\sum_{\rm tight}\left(b^2 W(k)-2b\sum_z\gamma_z\right)
+       +2k\sum_{\rm two\ thresholds}BA',\label{eq:square}\\
+ W(k)&=G(k)+6\C{k+1}3+4k-4.\notag
+\end{align}
+In particular the separator term $-2b\sum_z\gamma_z$ is the only possible negative contribution.
+
+\begin{corollary}[All constant prefixes of length at least four]\label{cor:constant}
+Let $\R=\{0^h\}$, $h\ge4$. Then $\delta=4$ and
+\[
+ E_N(q)=K_k(q)-q^2(1-q)(1-q^h),\qquad D_2=W(k)-2h .
+\]
+The square moment fails exactly when $k\not\equiv3,5\pmod8$ and $h=W(k)/2$.
+\end{corollary}
+\begin{proof}
+A repeated marked letter cannot occur unmarked, and there are at most three marks. In the two-threshold table, $h$ equal letters at least $2$ must occupy the last $h$ positions of the seed, leaving at most two zeros, so $A=A'=0$. The tight seed is $0^h$ with one occurrence. Only the separator $0$ contributes, and it gives $\gamma_0=h$. This proves both formulas. Modulo two, $W(k)$ has the parity of $\C{k+2}5$. Comparing coefficients of $x^5$ in $(1+x)^{k+2}$ over $\mathbb F_2$ and using $(1+x)^8=1+x^8$ gives the claimed residues.
+\end{proof}
+For $k=2,h=5$ the first discrepancy occurs at $14$ and equals $-3q^2+3q^3+q^7-q^8$. The first moments are $316{,}638$ and $316{,}640$ in the order $P_k,Q_k$, whereas both second moments are $1{,}736{,}982$.
+
+For fixed $k,h$ in Corollary~\ref{cor:constant}, exactly one real moment order $r>1$ fails. Indeed the gap equals
+\[
+ G(k)+\alpha_k(2^r-1)+(2k-1)(3^r-2^r)-
+              \bigl((h+3)^r-(h+2)^r\bigr).
+\]
+Divide the first three terms by the last positive increment. This ratio decreases strictly to zero. Each numerator increment is the integral of $r x^{r-1}$ over a unit real interval to the left of $[h+2,h+3]$, and increasing $r$ multiplies the integrands, up to a common factor, by a strictly increasing power of $x$. At $r=1$ the ratio equals $1+H(k)>1$, so by continuity it crosses $1$ at a unique $r>1$.
+
+\section{Local two-block counts and outer occurrence distributions}\label{sec:local_outer}
+\subsection{Local two-block counts}\label{sec:local}
+Consider two nonempty blocks of lengths $x,y$ with $x+y=k+2$, on $d=k+1$ ranks $1,\ldots,d$. Require clean blocks, disjoint supports, full use of the alphabet and just one repeated letter, with its copies nonadjacent. Count strictly monotone subsequences of length $k$ by positions, allowing both blocks. Let $T$ be this count for the direction being tested. Compare decreasing with increasing by subtracting the sums of $q^T$ over the same fillings.
+
+\begin{lemma}\label{lem:local}
+The difference has degree at most three. The difference of the numbers of fillings with $T>0$, the difference of sums of $T$, and the difference at $q^3$ are respectively
+\begin{align}
+ g(x,y)&=y\C{x-1}3-x\C{y-1}3,\notag\\
+ h(x,y)&=g(x,y)+y(x-2)_+-x(y-2)_+,\label{eq:local}\\
+ u(x,y)&=\ind{x\ge3}-\ind{y\ge3}.\notag
+\end{align}
+Here $b_+=\max(b,0)$. If we count hits only when the lowest $p$ ranks do \emph{not} form a full chain in the tested direction, the first difference becomes
+\begin{align}
+ g_p(x,y)&=B_p(x-1,y)-B_p(y-1,x), \label{eq:residual}\\
+ B_p(a,b)&=\sum_{i=2}^p\left(\C{\min(i,a)}3-\C{(i-b)_+}3\right).\notag
+\end{align}
+This includes $g_0=g_1=g_2=0$ and $g_k=g$. For $x>y$, $g_p(x,y)\ge0$ for $0\le p\le k$.
+\end{lemma}
+\begin{proof}
+Every increasing chain can be read on last occurrences. Indeed a later copy of a selected letter cannot lie beyond a larger selected letter. The reverse statement uses first occurrences for decreasing chains. Reversing the entire filling exchanges the directions and interchanges $x,y$. It therefore suffices to calculate the increasing counts.
+
+Keep the last copy of the repeated letter, obtaining a permutation of $[d]$. For an interval of $a$ consecutive positions representing the compressed block with a repeat, the insertion weight is the sum over its positions of the length of the immediately preceding string of smaller letters inside this interval. These are exactly the places to insert an earlier copy, with at least one intervening letter. For the identity permutation the weight is $\C a2$.
+
+A permutation with a $(d-1)$-chain is either the identity or is obtained by moving one letter of the identity. Classify the latter by the first $i$ for which the ranks $1,\ldots,i$ are out of order. The disjoint possibilities are
+\begin{itemize}
+\item move $i$ left to a position $u<i$,
+\item move $i-1$ right to a position $v>i$.
+\end{itemize}
+In particular the adjacent interchange is counted only in the first line. Failure of the full chain on $[p]$ is exactly $i\le p$.
+
+Let the interval start at $s+1$ and let $l=\min((i-s)_+,a)$. In the first line a move to $s+t$ loses $t$ insertion choices at each of the next $l-t$ positions, and a move outside the interval causes no loss. The sum of losses is $\sum_{t=1}^l t(l-t)=\C{l+1}3$. In the second line only position $v$ loses choices, namely $v-s-1$ when it lies in the interval. Their sum is $\C a2-\C l2$. The total loss for fixed $i$ is therefore $\C a2+\C l3$. Comparing an initial interval of length $a$ with a final interval of the same length leaves exactly the difference of the two terms in $B_p(a,d-a)$. The sign in \eqref{eq:residual} follows by reversal. At $i=d$ both terms coincide. The sum through $d$ of the first binomial in $B_p$ is $\sum_{i=2}^a\binom i3+b\binom a3$ and the second sums to $\sum_{i=2}^a\binom i3$. This gives $B_d(a,b)=b\C a3$. This also gives the unrestricted answer.
+
+For $x>y$, each increment in $g_p$ as $p=i$ increases is nonnegative. For $i\le x-1$ and $i\ge y$ compare the increase of $\C t3$ from $y-1$ to $i$ with its increase from $0$ to $i-y$. For $i<y$ the increment is zero. For $x\le i\le k$ compare $[y-1,x-1]$ with $[i-x,i-y]$. The intervals have equal length and the latter starts no higher. The assertion follows since the successive differences $\C t2$ do not decrease.
+
+It remains to count readings by positions. For the identity, $T=d$ with an extra reading if the insertion spans exactly one letter. Both counts are independent of the location of the interval. For a nonidentity permutation the compressed number of readings is one, or two at an adjacent interchange. The weight summed over adjacent interchanges is independent of $s$, since their total loss is $\sum_{t=1}^{a-1}t=\C a2$. An extra reading using the earlier copy requires omitting every intervening letter, so it must span a single position $t$, which must be the omitted one. A nonadjacent move to the left cannot contribute, as the following letter is smaller. At a pair $t,t+1$ there is one contribution from the adjacent interchange with $i=t$ if $t\ge2$, and one from each move to the right with $v=t$ and $2\le i<t$. This gives $t-1$ extra readings, only the adjacent case producing $T=3$. Summing over pairs in the interval gives $s(a-1)_++\C{(a-1)_+}2$. Reversal now gives $h$ and $u$ as stated. All contributions of degree greater than three have cancelled.
+\end{proof}
+
+\begin{lemma}\label{lem:sum}
+Summing the local polynomial differences with weight $x$ over $x+y=k+2$, $x,y\ge1$, gives $K_k(q)$.
+\end{lemma}
+\begin{proof}
+The weighted sums of $g,h,u$ are $G(k),H(k),2k-2$. For the first, interchange $x,y$ in the negative term to get
+\[
+ \sum_{x+y=k+2}(x-y)y\C{x-1}3.
+\]
+Use $x\C{x-1}3=4(\C{x-1}3+\C{x-1}4)$ and $y^2=y+2\C y2$, then $\sum_{x+y=k+2}\C{x-1}a\C yb=\C{k+2}{a+b+1}$ for $b\ge1$. For $h-g$ use $x(x-2)_+=3(x-2)_++2\C{(x-2)_+}2$ and the same identity shifted by one. For $u$ only the ends contribute. A cubic vanishing at $1$ is determined by its constant term, first derivative at $1$ and cubic coefficient. These give $K_k$.
+\end{proof}
+
+\subsection{Proof of the outer distribution lemma}\label{sec:outer}
+
+\begin{lemma}\label{lem:outer}
+On $C_n$ the two outer occurrence counts have the same distribution for $n<N$. At $n=N$, if every prefix has length at least two, their polynomial difference is $\mathcal B_k+\mathcal P_k$.
+\end{lemma}
+\begin{proof}
+Write $Z_i$ for the number of outer occurrences whose first low letter is in block $i$. Each monotone $k$-subsequence starting there contributes the number of outer prefixes ending before that block with minimum greater than its maximum. No outer prefix can end inside a marked block. We use
+\begin{equation}\label{eq:telescope}
+ q^{\sum_i Z_i}-1=\sum_i (q^{Z_i}-1)q^{\sum_{j>i} Z_j}.
+\end{equation}
+Thus we can fix all entries before the block being considered. Renumber the remaining blocks from $1$ to $r$, let $l$ be the length already fixed, $m$ the raw number of remaining marks, and $d$ the size of their alphabet. Rank these letters together from $1$ to $d$. Write $c_i$ for the number of these ranks below the threshold for block $i$. We have $c_r=d$. Only $c=c_1\ge k$ can contribute. Lemma~\ref{lem:tight} and the separating positions imply
+\begin{equation}\label{eq:budget}
+ l\ge L_c,\qquad d\ge c,\qquad m\ge d,\qquad
+ (c-k)+(m-k)+(r-1)\le n-n_0\le4.
+\end{equation}
+All comparisons below are sums over the admissible fillings of the remaining blocks. We may group the fillings by support sizes or sum over these sizes.
+
+\paragraph{Basic symmetries.}
+One block is handled by reversal. If $d=k$, every hit uses the entire alphabet. As $c\ge k$, the entire alphabet is already available. Reflect the supports by $v\mapsto k+1-v$, reverse each block and relabel it in order onto its assigned support. This preserves cleanness and the number of readings of a full chain in the opposite direction. The minimum bound on the high part is the same.
+
+If $c=k$ the first block uses only $[k]$. For two blocks reflect the allocation of the ranks in $[k]$ between the blocks, retain the extra ranks in the second, reverse each block and relabel in order within it. A chain starting in the first block has to read $[k]$ in full. Its required support allocation is exchanged with the opposite one, and the numbers of readings correspond. Later chains have unchanged multiplicities by reversal and order-preserving relabelling, since thresholds cover all of $[k]$ and higher ranks keep their values.
+
+With three or more blocks and $c=k$, the same reflection of the low supports and reversal within each block pairs the \emph{marginal} $Z_1$ in the two directions. Each block keeps its higher ranks. Only a simultaneous hit from a later block could affect \eqref{eq:telescope}. Assume $d>k$. The budget gives just the following possibilities.
+\begin{itemize}
+\item If $m=d=k+1$, a later hit requires a singleton first block and a sorted suffix covering the remaining $k$ letters. For a joint hit the first letter is the appropriate extreme of $[k]$. In either direction there is one such filling if $c_2=d$, and none otherwise. The two weights depend on the same two maxima $k,d$.
+\item If $m=k+2$, then $n=N$, $r=3$, $l=L_k$ and both gaps have one unmarked letter. The first threshold is $k+1$. When the first block is a singleton the next threshold cannot exceed $k+2$. Indeed an occurrence of minimum at least $k+3$ would be tight at $L_k+2$, so it would use the last two positions, one of which is that singleton. Here we use the hypothesis on prefix lengths. Since $k+1$ is used in the stem, any extra rank has value at least $k+2$. Thus $c_2=k$. No tail can start in the second block. A later hit is possible only when $d=k+2$ and the middle block is a singleton. A joint hit uses the first two required ranks of $[k]$ in the first two blocks and the remaining $k$ letters in sorted order in the third. This is one filling in either direction, with the same weights.
+\item Still with $m=k+2$, a first block of size at least two permits a later hit only if it has length two and the suffix reads all its $k$ letters in order. If the first two entries are distinct, the joint hit forces the appropriate first two ranks of $[k]$ in order. If equal, they must both be the first required rank, giving two choices for the first selected position. In each case a later hit requires $c_2=d$. Again the joint weights agree.
+\end{itemize}
+This covers $c=k$. In using joint hits one may subtract the marginal term $q^{Z_1}-1$ from \eqref{eq:telescope}, leaving $(q^{Z_1}-1)(q^{\sum_{j>1}Z_j}-1)$.
+
+\paragraph{Case $c>k$ and $r\ge2$.}
+For $c>k,r\ge2$ inequality~\eqref{eq:budget} forces $c=k+1$ and $m\le k+2$. When $l=L_c$, the stem is tight. All its positive letters are at least $k+2$, and the first $k+1$ marked ranks are $1,\ldots,k+1$. Every later unmarked entry is at least $k+2$ as well. If $d=c$ and all letters are distinct, complementing all ranks preserves every weight and exchanges the two directions. The same holds for an adjacent repetition, since its copies stay adjacent. This covers also the case $r=3$, which requires $m=d=k+1$.
+
+If $d=k+2$, we have $r=2$, $m=d$, $n=N$, $l=L_c$ and one separator. The largest rank must be in the second block. Complement the lower ranks in place and reflect the slot of the largest rank within the second block. This pairs the first-block counts. When the first block has length two, the second must be sorted to contribute, and this condition is exchanged with its opposite. A longer first block leaves no later hit. A singleton first block is impossible, since the second threshold would have to reach $k+4$ at $L_c+2$, again contradicting the last-two-positions property. Thus this case contributes zero.
+
+\paragraph{Non-tight stems ($l>L_c$).}
+The only possibility with $l>L_c$ has $l=L_c+1$, $n=N$, $m=d=k+1$, two blocks and one separator. A high occurrence able to support $k$ ranks supports either all $d$ or only the lowest $k$. If no prefix of the latter kind occurs, complement all ranks. Otherwise the stem threshold must be $k+3$, the partial minimum $k+1$, and the remaining alphabet
+\[
+ 1,\ldots,k,\ k+2 .
+\]
+Indeed the partial level, all $d$ ranks and zero lie below the threshold, which is at most $k+3$. The bounds on the partial minimum then force the displayed set. A partial occurrence may also be completed at the separator, but that letter is at least the stem threshold. Thus the partial level must already occur in the stem.
+
+Delete the initial $k+1$ zeros, encode any further zero as $-1$ and lower positive letters by $k+1$. This gives precisely the seeds of \eqref{eq:partial}. There are no earlier marks in these stems, since the lower positive level precedes or belongs to a word in which the first threshold above it is possible only at the last position. If the first block has length at least two there is no later start, so reverse the whole permutation, retaining the split. With a singleton first block, the separator lowers to $2\le z\le\mu+3$, and the four multiplicities are exactly $A,B,A',B'$ in~\eqref{eq:partial}.
+
+For this split the second-block marginal cancels by reversal. Count first the full permutation with the old weights $A,B$. Its marginal cancels by reversal too. The new weights matter only when the last $k$ entries are sorted in the tested direction. Let $T$ count all $k$-chains and $J$ indicate that $[k]$ is ordered. If the initial rank is $v$, the table gives $(T,J)$ on these sorted suffixes.
+\[
+\begin{array}{cccc}
+\toprule
+ &\multicolumn{3}{c}{\text{initial rank and pair}}\\
+\midrule
+ I & 1:(d,1) & 2:(2,0) & d:(1,1)\\
+ D & d:(d,1) & k:(2,1) &\\
+\bottomrule
+\end{array}
+\]
+All other ranks give $(1,0)$. Weight each by $q^{BT+AJ}(q^{B'+\ind{v=d}A'}-1)$ and subtract the increasing sum from the decreasing one. Collecting the terms gives precisely \eqref{eq:partial}.
+
+\paragraph{Single nonadjacent repetition.}
+The sole remaining case has $l=L_{k+1}$, $m=k+2$, $d=k+1$, $r=2$, $n=N$, with a single separator. Fix its tight seed $w$ and write $b=v(w)$. For split $x+y=k+2$ the separator is $k+2+z$ with $0\le z\le\mu+x$ and $wz$ clean. The forbidden $z$'s have already occurred in the seed. The number of choices is therefore $x$ plus a constant independent of $x$. Give every chain weight $b$. The second-block marginal cancels by reversal, and the constant part cancels by antisymmetry in $x,y$. Lemma~\ref{lem:sum} gives $K_k(q^b)$.
+
+A new high occurrence at the separator adds weight only to chains wholly in the second block. This requires $x=1$ and a full chain on its $k$ distinct letters. Such a chain has one reading, since the copies of the repeated letter enclose a smaller one. On compression the suffix must be sorted in the tested direction. For a fixed first rank there are $\C k2$ expansions, obtained by spanning any nonempty interval immediately before the later copy in the increasing reading, or by the reverse rule in the decreasing reading. For the appropriate first extreme the total number of readings is $d$ or $d+1$, with the same frequencies in both directions. For the next extreme it is two, except for one increasing expansion with three readings. In fact an extra reading must span just the omitted position in the suffix. In the increasing case the first rank is $2$ and the suffix begins with $1,3$ (noting $3\le d$ since $k\ge2$), allowing $3,1,3$. In the decreasing case the first rank is $d-1$ and the omitted rank $d$ cannot be spanned by a larger copy. For every other first rank the only reading omits that first letter. The difference on the sorted suffixes is consequently $q^{2b}-q^{3b}$. Multiplication by $q^{\gamma_z}-1$ gives the correction in \eqref{eq:base}. All the nonzero terms require $n=N$, as claimed.
+\end{proof}
+
+\section{Avoidance and first moments under nondecreasing bounds}\label{sec:ordinary_all}
+\subsection{Leading differences in the critical window}\label{sec:ordinary}
+Let $\beta_1\le\beta_2\le\cdots$ be positive integers. Replace $C_n$ by the clean words satisfying $0\le e_i<\beta_i$. The argument applies to finite lists through their last position. We continue to use $A$, $F$ and $M$ with this new domain.
+
+For a stem $u$ and any high occurrence $p$ in it, let $D(p,u)$ consist of the letters strictly below its minimum that do not occur anywhere in $u$. These sets are nested by inclusion. Let $D(u)$ be their union and let $L_s$ be the first length admitting $|D(u)|\ge s$, with value $\infty$ if none exists. Thus both families first occur at $L_k+k$, provided that length is available. Indeed the letters of any tail are unused at completion of the high occurrence, and an unused low alphabet can be appended in either order.
+
+Put $L=L_{k+1}$ and $N_\beta=L+k+3$. When $L$ is finite use all pairs
+\[
+ (u,S),\qquad |u|=L,\quad S\subseteq D(u),\quad |S|=k+1 .
+\]
+Define $p(u,S)=0$ if the stem already contains $P_k$. Otherwise let $p(u,S)$ be the least $p$ with $1\le p<k$ such that appending the smallest $p$ members of $S$ in increasing order completes $P_k$ by using all these appended letters as the end of the tail. If none works put $p(u,S)=k$. Define
+\[
+ U_p=\#\{(u,S):p(u,S)=p\},\qquad
+ V_\beta=\sum_{|u|=L}\sum_{\text{high occurrences }a\text{ in }u}
+                   \C{|D(a,u)|}{k+1}.
+\]
+
+\begin{theorem}[The leading differences for general bounds]\label{th:flag}
+Let $k\ge2$. Avoidance counts and first moments agree for $n<N_\beta$, including all lengths when $L=\infty$. If $N_\beta$ is available then, with $x+y=k+2$ and $x,y\ge1$,
+\begin{align}
+ A_{N_\beta}(P_k)-A_{N_\beta}(Q_k)
+   &=\sum_{p=0}^k U_p\sum_{x+y=k+2}\beta_{L+x+1}g_p(x,y),\label{eq:flag0}\\
+ M_{N_\beta,1}(Q_k)-M_{N_\beta,1}(P_k)
+   &=V_\beta\sum_{x+y=k+2}\beta_{L+x+1}h(x,y). \label{eq:flag1}
+\end{align}
+Both differences are nonnegative. The second is positive precisely if
+$\beta_{L+2}<\beta_{L+k+2}$. The first is positive precisely if this inequality holds and $k\ge3$. If $L\le L_k+1$ then all pairs have $p=k$.
+\end{theorem}
+
+\begin{proof}
+For avoidance fix the unmarked template, the full marked alphabet and support sizes of all blocks. At the entrance to a block, call the still unused marked letters below the current threshold its supply. Its size depends only on the fixed data, since every earlier block has used letters below that threshold. Newly available letters are larger than the old supply.
+
+\paragraph{Blocks with supply at most $k$.}
+A new tail can start in such a block only if the supply has size $k$, in which case it must read the entire supply. A still possible completion from an earlier block asks for the first $p$ remaining letters in \emph{increasing rank}, read in the tested direction. To see this, every letter of the original supply must be used exactly once in the tail and each belongs to only one block. The unused part is lower than all later additions to the supply. Among multiple such requests the shortest suffices, since a full directed reading of a larger initial set contains one of each smaller initial set. A completed hit is the permanent state $0$.
+
+More explicitly, add a request of size $k$ when possible, and keep the shortest, using an empty list of requests if none is possible. If the present block takes $t$ of the $p$ requested letters, it must receive the first $t$ in the tested order and read these in full. Otherwise this request dies. A longer request cannot survive its death, by restriction to the smaller initial set. When the request survives, its new size is $p-t$. If $t=0$ it is unchanged. For the opposite order reflect the assigned subset within $[p]$, keep the other assignments at this step, reverse the block and relabel it in order onto the new support. The requested letters remain the lowest ones within the block. Thus success and failure are paired, with the same residual size. When there is no request, mere reversal suffices.
+
+The remaining alphabets after a paired step are identified in increasing order. All later capacities are unchanged, because each deleted support lies below all later thresholds. This proves by induction equality of the numbers of histories in each state at the first block of supply at least $k+1$. If no such block occurs we are done. In particular the argument proves all-length avoidance equality when $L=\infty$.
+
+\paragraph{Blocks after the first larger supply.}
+Fix the preceding length $l$, the residual state $p$, the remaining $d$ ranks, the number $r$ of remaining blocks and their lengths. A completed hit contributes no difference. A proper residual $p$ asks for the full chain on $[p]$. With no request write $p=k$ because a full chain on $[k]$ is already a new hit. In the remaining problem count new hits when this old chain fails. The marginal old-chain counts agree by the same support reflection and reversal, continuing to track just this one request. This convention also works for $p=k$.
+
+Contract equal adjacent letters in each block for the avoidance calculation, fixing their original lengths. If the contracted total length is $m$, then
+\[
+  l\ge L,\qquad m\ge d\ge k+1,\qquad l+m+r-1\le n\le L+k+3 .
+\]
+One block is paired by reversal. When $m=d$, use the following standard consequence of the growth-diagram correspondence for Ferrers boards~\cite{kratt}. Put the later positions first as columns, with height the number of remaining ranks below the threshold of that position. A filling is a permutation placement, with one point in each row and column. For every suffix starting at a block boundary, the rectangle consisting of its columns and the ranks allowed at that boundary has a corner on the outer border. The rectangle on all columns and rows $[p]$ does also. Transposing every partition along the border gives an involution on placements. Successive partitions differ by a single cell, a property preserved by transposition. The first row and first column lengths of each corner partition are the longest chain lengths in the two directions in its rectangle. Thus the involution interchanges the two tests simultaneously in every listed rectangle. A new hit is a $k$-chain in at least one of the suffix rectangles. With all ranks distinct the prescribed support sizes are just the contracted block lengths, so no additional restriction is lost.
+
+The only remaining possibility is $l=L$, $n=N_\beta$, $r=2$, $d=k+1$, $m=k+2$ with no contraction and a single unmarked separator. Both capacities are full. Lemma~\ref{lem:local} now gives $g_p(x,y)$. At this cut the actual increasing histories are precisely the stems $u$ with a choice of $S$ above. The final position of $u$ must raise the threshold, by minimality of $L$. It is unmarked. No earlier block can have had the larger supply. The state test on these histories is exactly $p(u,S)$, by the initial-set property just proved. Although the paired decreasing stem may have different marked labels, the remaining ranks are identified in order and the template counts are equal. In particular nothing about an unused letter outside the fixed alphabet is needed.
+
+For each pair the separator must be at least the stem threshold $h_0$. Among those values below $\beta_{L+x+1}$ exclude exactly the values that would close a $010$ with two letters of the stem. The intervening marked letters are below $h_0$. The excluded set is independent of $x$ and consists entirely of earlier values. Thus the number of choices is $\beta_{L+x+1}$ plus a constant independent of $x$. The constant cancels by antisymmetry, proving \eqref{eq:flag0}.
+
+\paragraph{Pointed high occurrences.}
+For the first moment distinguish one specific high occurrence. Fix the stem up to its end and keep its minimum as a constant threshold thereafter. All later letters below this minimum are unused at the cut. They split into clean blocks with disjoint supports by the same argument. A tail counted for this occurrence may start in any block. With at most $k$ available ranks the full-support reversal and reallocation preserve the number of readings. With at least $k+1$ distinct low letters the stem has length at least $L$. One block is paired by reversal. When every repetition is adjacent, complement the ranks in place, retaining multiplicities. The same length bound leaves only the two blocks of Lemma~\ref{lem:local}, with weight $h(x,y)$. Every eligible pointed occurrence in a length-$L$ stem ends at its last position by minimality. The separator count again has a constant part independent of $x$. This proves \eqref{eq:flag1}.
+
+\paragraph{Strictness.}
+We have $V_\beta>0$ and $U_k>0$. For the latter, take a qualifying high occurrence. If its minimum is $k+1$, every letter of the stem is at least $k+1$, so no earlier prefix occurrence is possible by minimality of $L$. If its minimum is larger, pack the selected high letters at the end of a length-$L$ stem and pad on the left with zeros. The bounds still hold, and no earlier high occurrence of positive minimum is possible since $1,\ldots,k+1$ are free. Neither construction leaves a proper request. Such a request in any stem at $L$ requires a high occurrence leaving $k$ unused letters at a time no earlier than $L_k$, a low entry following it, and the last threshold increase. Hence $L\ge L_k+2$ in that case.
+
+Pair $x>y$ with $y,x$ in the two formulas. All summands are nonnegative by Lemma~\ref{lem:local} and \eqref{eq:local}. At $x=k+1,y=1$ we have $g_k=\C k3$ and $h=\C k3+k-1$. These prove the exact strictness claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:class}]
+For $\beta_i=i$, Lemma~\ref{lem:tight} gives $L=\mu+k+2=L_k+1$, $U_k=U$ and $V_\beta=V$. The constant part of $\beta_{L+x+1}$ cancels. Lemma~\ref{lem:sum} gives \eqref{eq:gaps}. Proposition~\ref{prop:two} covers the all-length $k=2$ avoidance assertion, and $k=1$ is equality of the two families. The strict differences finish the proof.
+\end{proof}
+
+\paragraph{Scope of the bound hypothesis.}
+For $\R=\{0\}$, $k=3$ and bounds $1,5,5,8,9,10,\ldots$, the critical length is $10$. Of the $81$ pairs at $L=4$, the pair $u=0417$, $S=\{2,3,5,6\}$ leaves a request of size two. The other $80$ have state three. Thus the avoidance difference is $240$ and the first-moment difference is $891$. Ignoring old requests would give $243$ for the first number.
+
+A flat window gives equality at $N_\beta$ and does not imply equality at every later length. For instance, with constant bound $7$, $\R=\{0\}$ and $k=3$, direct enumeration gives equal avoidance counts through $N_\beta=7$ and an avoidance difference of one at $8$. Even the first strong offset can change. With constant bound $5$ the same pair first occurs at $4$ and separates strongly at $5$, since the high letter $4$ followed by $3$ and a permutation of $0,1,2$ already allows nesting. Thus the offset test of Theorem~\ref{th:first} uses the standard bounds.
+
+\subsection{Transitions and late bound growth}\label{sec:late}
+The preceding calculation can be completed to a first-length criterion on arbitrary nondecreasing bounds. We give the statement for infinite flags. For a finite flag one may extend it constantly and retain only separating lengths within its domain. As usual an infinite separating length means equality at every length.
+
+Assume $L=L_{k+1}<\infty$. Put
+\[
+ B=\beta_{L+2},\quad J=\min\{j>L+2:\beta_j>B\},\quad
+ R=\max\{L+k+3,J+1\},\quad \bar\beta_i=\min(\beta_i,B),
+\]
+where empty minima are infinite. The second length below uses only the capped bounds $\bar\beta$. Write $h(u)$ for the threshold after $u$.
+
+A \emph{transition} is a pair of nonempty words $u,v$ satisfying the following conditions.
+\begin{enumerate}
+\item The stem $u$ obeys $\bar\beta$ and ends at an unmarked letter. The word $uv$ is clean. Every letter of $v$ is unmarked in $uv$ and less than $B$.
+\item For $h=h(u)$ and $h'=h(uv)$ there are at least $k+1$ unused letters below $h$ and at least one unused letter in $[h,h')$, all unused in $uv$.
+\end{enumerate}
+The first letter of $v$ will have bound $B$ because at least one low letter will be placed between $u$ and $v$. Define
+\[
+ T=k+3+\min_{u,v}(|u|+|v|).
+\]
+For each pair attaining $T$, choose $k+1$ of the lower unused letters as $S$ and one of the newly available letters as $z$. Sum over all these choices to form
+\begin{equation}\label{eq:trans}
+ C_T=\sum_{u,v,S,z}\C{p(u,S)}3,
+\end{equation}
+where $p(u,S)$ is defined as in Section~\ref{sec:ordinary}, now for stems of arbitrary length. For finite $\R$ this test is finite once $L$ is known. If $m$ is the maximum prefix length, it suffices to test $|u|+|v|\le L+2+2m$. Keep the first $\min(L+1,|u|)$ letters of $u$, its last letter and the positions of two witnesses for $h,h'$. Delete other positions. The retained witnesses give the same end thresholds, no retained unmarked letter becomes marked, and all shifted positions after $L+1$ have bound $B$.
+
+\begin{theorem}[All nondecreasing bounds]\label{th:all}
+If $L=\infty$, the two distributions coincide at every length. When $L<\infty$, for $k\ge2$ the first moment separates for the first time at $R$, and for $k\ge3$ the first ordinary separation is at $\min(R,T)$. Each first nonzero gap has the positive sign of \eqref{eq:gaps}. For $k\ge3$ and $T<R$, the first avoidance gap is $C_T$. For $k=2$ avoidance counts always agree.
+\end{theorem}
+Here $T\ge L+k+4$. With $\R=\{0\}$ and constant bound $7$, the choices for $k=3$ are $u=4,v=6,S=\{0,1,2,3\},z=5$. They give $T=8$, $C_T=1$ and $R=\infty$. With constant bound $6$ there is no such transition.
+
+\paragraph{Direct characterization of $L_s$.}
+For each $\rho$ of length $m$ test the following two stems at length $l\ge m$.
+\begin{itemize}
+\item Place $\rho+s$ at the end and pad on the left with copies of its first letter.
+\item Place $\rho+s+1$ at the end and pad on the left with zeros.
+\end{itemize}
+The least admissible $l$ is $L_s$. To see necessity, pack a witnessing subsequence to the right. If any stem letter is below the selected minimum, that minimum is at least $s+1$. Otherwise either its first rank shifted by $s$ fits the first position or the initial letter is strictly below the first selected entry. In this last case the initial letter cannot be a lower level used by the occurrence because that would create $010$. This gap forces the first and every higher selected level to be at least its rank plus $s+1$. All lower shifted ranks fit after the first selected position by monotonicity. This proves the claim.
+
+\paragraph{Bounded alphabets.}
+If some word has $d$ distinct marked letters, its unmarked subsequence ends with threshold above all those letters. It uses none of them. Pad it at the front with copies of its first letter to restore its length. This preserves cleanness and the bounds and shows $L_d<\infty$. A nested high part supporting a tail would require a mark as well as $k$ distinct smaller marks. Thus $L=\infty$ leaves only outer hits using the entire marked alphabet. The full-support reversal proves strong equivalence in this case.
+
+\subsection{Plane-forest and level-shift lemmas}\label{sec:forest}
+A clean block, with its pattern of equal positions fixed, determines a plane forest. The first-to-last intervals of letters are nested or disjoint. Put a node inside the smallest interval properly containing it, or at the top level if no such interval exists. Every node is larger than its descendants. More precisely all valid labellings by distinct ranks are obtained by imposing just these inequalities, since every entry between copies of a letter lies in its interval. The order of last occurrences is postorder. A string of disjoint blocks gives a concatenation of these forests.
+
+\begin{lemma}[Moving a singleton]\label{lem:forest}
+For a plane forest with distinct labels from an ordered alphabet, each larger than its descendants, move a free singleton from the left of the forest to the right. There is a bijection on labellings such that in postorder the longest increasing chain on \emph{every} interval of ranks weakly decreases.
+\end{lemma}
+\begin{proof}
+One may perform a comparison on consecutive positions in any fixed context. Indeed the part of a chain inside those positions can be replaced using only the interval between its exterior neighbours, intersected with the prescribed interval. Thus we may pass one tree at a time.
+
+Write the source as $x\,w\,M$, where $M$ is the root and $w$ the child forest. If $x>M$, use $w\,x\,M$, with root $x$ and singleton $M$. A chain using $x$ in the new tree and at least one earlier child can replace $x$ by $M$ in the old word, since that interval contains $M$. A chain using only $x$ locally has the same option of using $x$ in the old word.
+
+If $x<M$, move $x$ across the child forest by induction, obtaining $w'\,y\,M$. If $y$ is second largest locally, leave this word unchanged, making $y$ the root over $w'$ and $M$ the new free singleton on the right. Otherwise use $w'\,M\,y$. Swapping an adjacent ascent into a descent cannot create a longer increasing chain on any interval. The three cases are recognized by the final singleton being second largest, largest, or neither. Undo the stated rearrangement and, where applicable, the child operation. This proves bijectivity, including the leaf case.
+\end{proof}
+
+\begin{lemma}[Moving a selected level]\label{lem:level}
+Fix a list of block sizes and an ordered alphabet. Sum over all clean fillings with disjoint supports, allowing absent letters. The number of readings of a prescribed strictly increasing tuple is nondecreasing when any one of its levels is raised by one without meeting the next level.
+\end{lemma}
+\begin{proof}
+Call the two consecutive levels $a<b$. Fix all other letters, the positions to be coloured $a,b$, and the selected positions for the other levels. A letter cannot cross a block boundary or any entry greater than $b$. Thus the colour positions occupy at most two regions cut out by such barriers. In two regions the two constant assignments cancel by exchange. Constraints from smaller or larger fixed letters are unaffected.
+
+In one region the colour word of length $m$ is all $b$ or has a single nonempty run of $a$'s. The allowed positions for the selected colour form a suffix, since the next larger selected level is beyond the region. At position $t$ there are $t(m+1-t)$ colourings with $a$ there, out of $1+\C{m+1}2$. The excess for $b$ summed over a suffix of length $l$ is
+\[
+ \frac l6\left(3m^2-3m+2-6ml+4l^2\right).
+\]
+This is nonnegative. For $m\ge4$ complete the square in $l$, leaving $3m^2/4-3m+2>0$. For $m\le3$ direct substitution suffices. For the whole region it is $\C m3$.
+\end{proof}
+
+\subsection{First-moment separation after a plateau}
+Point a high occurrence ending at position $l$, as in the proof of Theorem~\ref{th:flag}. We need only consider $l\ge L$ with at least $k+1$ available lower letters. When the bounds from $L+2$ through $n-1$ are constant, reverse the list of low blocks and their contents, keeping the order of the high separators. More precisely, keep the occupied gaps of the high subsequence and assign the reversed blocks to them in order. Every high entry between low blocks has the common bound. The initial and terminal runs of high entries stay fixed. All shifted separators remain between $L+2$ and $n-1$. The marked letters themselves fit because they are below a level already attained before the first low block. This exchanges all readings in the two directions. The same reversal applies to the ordinary full-capacity case with a residual $[p]$.
+
+If $J<L+k+3$, Theorem~\ref{th:flag} already gives the moment assertion. Otherwise take $n=J+1$. Words with $e_J<B$ fall under the preceding reversal. When $e_J\ge B$, it is a new high letter, larger than every previous one. Every pointed occurrence with $k$ positions still to come ends before $J$. A tail cannot use it. If the last position is high as well, the same comparison applies. If the last letter is low it is unused in all earlier positions. Readings omitting it cancel by reversal. For readings using it, reverse the earlier low blocks for the decreasing orientation. We now compare increasing $(k-1)$-chains in the earlier blocks with a smaller free letter to their left or a larger one to their right.
+
+Let $f$ be the number of available letters below the pointed minimum. Remove the final letter and rank the other available letters by $1,\ldots,f-1$. For a prescribed increasing tuple $a_1<\cdots<a_{k-1}$, there are $a_1$ ways to restore a smaller letter and $f-a_{k-1}$ ways to restore a larger one. Pair the tuple with its translate by $f-a_1-a_{k-1}$. The multipliers $a_1+a_{k-1}-f$ are opposite. Lemma~\ref{lem:level} gives a nonnegative sum in each pair. Here one sums over all assignments to a fixed list of earlier block lengths, after reversal has identified the two lists. No use of an available letter is compulsory.
+
+For strictness take $l=L$ and one earlier low block of length $J-L-1\ge k+1$. Compare the lowest consecutive tuple with its top translate. In the first step raising its last entry, place the $k-2$ smaller selected letters first and use all remaining positions for the two colours. The whole colour region has length at least three and gives a strict excess. This proves the moment assertion of Theorem~\ref{th:all}.
+
+\subsection{Avoidance separation at a transition}\label{sec:trans}
+Work first under the capped bounds through length $T$, at all finite lengths if $T=\infty$. Use the supply argument of Theorem~\ref{th:flag} up to the first block with at least $k+1$ available ranks. Call the earlier word $u$, the threshold $h$, and the residual size $p$. The total number of remaining marked positions is denoted by $m$ and the number of different remaining ranks by $d$.
+
+If all $d$ ranks are below $h$, reverse the occupied blocks together, as in the first-moment proof. This swaps the new chain and the old residual tests simultaneously. If instead a rank $z\ge h$ is used, let $v$ consist of the intervening unmarked entries through the first rise past $z$. Deleting intervening marks preserves the thresholds. Hence $u,v$ form a transition, $d\ge k+2$, and
+\[
+ n\ge |u|+|v|+m\ge T-k-3+m .
+\]
+For $m=d$ the Ferrers argument applies. The only case left requires $n=T$, $m=k+3$, $d=k+2$, and $|u|+|v|=T-k-3$. We may ignore adjacent repetitions by contraction. There is exactly one new rank $z$, the largest, and exactly one nonadjacent repetition. All other ranks are the chosen $S$ of size $d_0=k+1$. The new rank is available only after all of $v$ by minimality. The first remaining mark precedes $v$, and the last marked block follows $v$.
+
+Conversely all the choices in \eqref{eq:trans} give precisely such templates. In fact no earlier block can have had a supply of $k+1$ letters from the chosen marked alphabet. If it had, cut before that block and delete the marks from there through the end of $u$, keeping all unmarked letters and $v$. The earlier supply and the new rank $z$ witness a shorter transition. During deletion the retained letters from that part of $u$ are allowed as part of the new $v$, since they are unmarked and below $B$. This also shows why $p(u,S)$ records the required history. The new letter $z$ was above all old cutoffs. Earlier histories for the two orientations are identified by the state argument, so we count each increasing history once.
+
+Fix such $u,v,S,z$. A hit is either an old request, a $k$-chain among the old ranks $S$, or a $k$-chain using $z$ entirely in the last block. The first two events depend only on the reading of $S$. First count the union of the first two events. If $z$ repeats, deleting it leaves a permutation of $S$. The number of ways to interleave $v$ and the two copies of $z$ does not depend on that permutation. If $z$ occurs once, deleting it leaves a clean word on $S$ with one nonadjacent repeat. Distribute the consecutive list of letters of $v$ and then $z$ into the gaps after old letters, including the last gap and allowing several insertions per gap. No insertion may split the two copies of the repeated letter. The number of allowed gaps depends only on the distance between the two copies. In both cases reversal on $S$ shows that the old union cancels.
+
+We must count only new hits failing both old tests. A residual of size $0$ or $1$ already succeeds. Suppose $2\le p\le k$, where $p=k$ also represents no proper request. Compress as in Lemma~\ref{lem:local} using last occurrences for increasing chains and first occurrences for decreasing ones. The last block must contain $z$ and at least $k-1$ old ranks. There are either one or two distinct old ranks before that block.
+
+\paragraph{Two earlier ranks.}
+The compressed last block must be sorted. The weight of expanding it by one nonadjacent repeat is $\C k2$. If the two earlier ranks share a block, they can instead be expanded in one way precisely when they are in the tested order. Their placement relative to $v$ imposes no further dependence on their values. We show equality separately for the two possible orders of these earlier ranks.
+
+For the increasing test the two earlier ranks cannot include $1$, since otherwise $1$ followed by the $k-1$ later old ranks gives an old hit. For the decreasing test they cannot include $d_0$. After this exclusion the only further old $k$-hit occurs when the two are the next two extremes in the tested order. In the increasing case the residual fails exactly when at least one earlier rank belongs to $[p]$. In the decreasing case the residual succeeds if both are above $p$, if just one lies in $[p]$ and equals $p$, or if the two are $p,p-1$ in this order. For a prescribed relative order the first two success cases give $\binom{k-p}2+(k-p)=\binom{d_0-p}2$ choices and the third gives one precisely in the tested order. The excluded decreasing pair $k,k-1$ in this order already satisfies the residual, including when $p=k-1$ or $p=k$. Consequently for either direction the number of choices failing both tests, with the relative order fixed, is
+\[
+ \C{d_0-1}2-\C{d_0-p}2-\ind{\text{earlier pair in the tested order}} .
+\]
+The weighted difference is zero.
+
+\paragraph{One earlier rank.}
+There is now just one marked letter before $v$. For the decreasing test reverse the compressed word and use the increasing reading, with this singleton now at the end. In both readings, deleting $z$ from its block leaves a permutation $\pi$ of $k$ old ranks, standardized to $1,\ldots,k$. Its longest increasing chain has length exactly $k-1$. Let $t_j$ indicate that $[j]$ is ordered in $\pi$, and let $f$ indicate that deleting the smallest rank makes $\pi$ increasing.
+
+For a singleton on the left its rank cannot be $1$ and rank $2$ is excluded when $f=1$. Among ranks above $p$ the residual fails precisely when $t_p=0$. This gives $p-1-f+(d_0-p)(1-t_p)$ possibilities. For the singleton on the right its rank cannot be $d_0$. Rank $p$ is allowed exactly when $t_{p-1}=0$. Rank $d_0-1$ could give a full old hit if deleting the largest rank of $\pi$ left it increasing, but then the residual already succeeds. The count is $p-1+(1-t_{p-1})+(k-p)(1-t_p)$. Thus the excess is
+\[
+ f-(t_{p-1}-t_p).
+\]
+The largest letter $z$ must be inserted last or penultimate in its compressed block. In the penultimate case the first $k-1$ letters of $\pi$ must be sorted. Among these permutations each indicator in the difference selects exactly one, with insertion weight $\C k2$ for expanding the block by a repeat. These contributions cancel.
+
+For $z$ last, the expansion weight is the weight of $\pi$ from Lemma~\ref{lem:local} plus $k$. Both indicators select $k-1$ permutations. The first selects those formed by moving $1$ right, with total weight loss $\C k2$. The second selects the class with first failure $i=p$, with total loss $\C k2+\C p3$. The excess is $\C p3$. This proves \eqref{eq:trans}.
+
+For $k\ge3$ at least one term is positive. If $u$ has no marks the request size is $k$. Otherwise delete its marks, pad on the left with the same number of zeros and keep $v$. There were at least $k+2$ letters below $h$ before accounting for the earlier marks, so $k+1$ unused letters are still available. The unmarked witnesses are retained. Padding with zero cannot raise a positive threshold, and the original unmarked zero positions, if any, were initial. Thus this is a minimizing transition with no marks in its stem and with $p=k$.
+
+\subsection{Avoidance separation at late bound growth}\label{sec:latejump}
+Suppose now $J\ge L+k+3$ is finite. At lengths $n\le J$ the uncapped words omitted above can only have a new final high letter at $J$. It affects no tail and admits every shorter word as a prefix. At $n=J+1$ a letter at least $B$ in the final position is also harmless if position $J$ is below $B$. These statements apply equally to the pointed argument. It suffices to consider $J+1\le T$, since otherwise ordinary separation has already occurred. Fix $e_J\ge B$. If the last letter is at least the threshold attained before $J$, it cannot enter a tail. Legality at the end depends only on the unmarked letters and whether it equals $e_J$, since the earlier marks are strictly lower. Such cases cancel by the capped comparison through $J-1$.
+
+If the last letter is smaller than that threshold, it is fresh, since $e_J$ is a new maximum. Regard it as a final singleton, with capacity determined before $J$. Apply the residual argument to the earlier blocks with this singleton included in the alphabet. If after the first larger supply a later capacity increase makes a required rank available, the associated transition uses only unmarked letters before $J$. There is an extra separating letter at $J$, so the bound of Section~\ref{sec:trans} leaves at most $k+2$ marks. The ranks are distinct and the Ferrers comparison applies. Otherwise all remaining letters are available from the first larger supply.
+
+In this last case read the decreasing problem backwards. The singleton is now first, followed by the reversed earlier low blocks. Use Lemma~\ref{lem:forest} to move it to the right, keeping the order of the other blocks in this reversed list and placing them in the original occupied gaps before $J$. Assign the new labels to all copies of their nodes. This is a bijection since the equality patterns within the blocks are recovered by reversing the list and the positions. It preserves the bounds just as in the block reversal. In the increasing reading, both the longest chain on all ranks and that on $[p]$ can only decrease. Thus every increasing hit or completed residual has a decreasing preimage.
+
+Strictness holds already for a stem of length $L$ with $p=k$ as in Theorem~\ref{th:flag}. Choose $k+1$ free ranks and one earlier low block. In the reversed reading take the free singleton $3$, followed by a tree with root $4$ and children $1,2$ in that order, then singletons $5,\ldots,k+1$. The low block can be written $4,1,2,4,5,\ldots,k+1$, prolonging the first run of $4$ to reach length $J-L-1$. The move sends the postorder
+\[
+ 3,1,2,4,5,\ldots,k+1\quad\longmapsto\quad3,1,4,2,5,\ldots,k+1 .
+\]
+The longest increasing length drops from $k$ to $k-1$. This is a strict advantage for the decreasing test, in addition to any nonnegative capped contribution. Together with Theorem~\ref{th:flag} this completes the proof of Theorem~\ref{th:all}.
+
+\subsection{Overlap criterion on a fixed alphabet}\label{sec:profile}
+Consider a constant bound $b$. Let $w$ be the least number of distinct levels of a member of $\R$, and $m$ the greatest prefix length. For a reduced clean word $v$, let $t(v)$ be the first position at which a high occurrence is completed. Let $t'(v)$ be the first position at which the threshold exceeds its value at $t(v)$. Use infinity when a requested event is absent. Form the table
+\[
+ \mathcal V=\{v: |v|\le 2m,\quad t(v)<t'(v)=|v|\}.
+\]
+Only reduced clean words are included, each once. Write $c(v)$ for the number of levels of $v$, and let $h_0(v),h_1(v)$ be the two thresholds at $t(v)$ and $t'(v)$. Define
+\[
+ d_*=\min_{v\in\mathcal V}c(v),\qquad
+ \tau(d)=\min\{|v|:v\in\mathcal V,\ c(v)\le d\}.
+\]
+The table is independent of $b$ and $k$. It counts words, not the choices of positions of the two witnesses.
+
+\begin{corollary}[Alphabet size for ordinary equivalence]\label{cor:profile}
+We have $w+1\le d_*\le2w$. For $k\ge3$, ordinary equivalence holds exactly when $b<k+2+d_*$. Otherwise put $l=\tau(b-k-2)$. The first ordinary separation is at $k+3+l$, with gap
+\begin{equation}\label{eq:profile}
+ \binom{k}3\sum_{\substack{v\in\mathcal V\\|v|=l}}
+ (l-t(v))(h_1(v)-h_0(v))\binom{b}{k+2+c(v)} .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Two strictly increasing thresholds require at least $w+1$ levels. Concatenate two disjoint copies of a pattern with $w$ levels, the second entirely higher. Stop at the first rise after the initial occurrence. The first threshold occurs by the end of the first copy and is below every letter of the second. The rise therefore occurs within $2m$ positions. Reduction gives the upper bound.
+
+Given a transition, select an occurrence attaining the threshold at the cut and another attaining the final higher one. Retain only their union and reduce. The first threshold there is the lower of these two minima, since all retained entries are at least that minimum and the higher threshold was not reached at the original cut. Stop at the first rise and reduce again. This gives a row with at most $b-k-2$ levels, since $k+2$ unused letters were required. In the other direction take any row of minimum length on at most this many levels. Select an occurrence at each of $t,t'$ attaining the respective threshold. The same trimming argument cannot shorten the word, so the two occurrences cover every position. All letters are thus at least $h_0$, and $h_0=0$. Every position is unmarked, because the threshold before the final position is at most $h_0$. This argument also shows that a minimum-length transition has no other entries and has its first rise at its end.
+
+Any of the $l-t$ cuts from $t$ through $l-1$ is allowed. Choose $c(v)+k+2$ distinct levels of the original alphabet. The lowest $k+1$ form the unused lower set, and the additional unused letter can be placed in any of the $h_1-h_0$ gaps between the two thresholds. The other levels give $v$ in order. Conversely these choices are recovered from the transition with its selected unused letters. There are no previous marks, so $p=k$. Apply Theorem~\ref{th:all} with $R=\infty$.
+\end{proof}
+
+For example $\R=\{0\}$ has $d_*=2$ and $\tau(d)=2$ for $d\ge2$. The first ordinary difference for $b\ge k+4$ is $\binom{k}3\binom b{k+4}$ at $k+5$. For comparison, Table~\ref{tab:profile} lists finite rows checked by enumerating both pairs of occurrences and reduced words. Each row gives the least feasible length for the indicated support size when it is also minimal among smaller supports. The last column is the sum of the cut and gap factors in \eqref{eq:profile}, before the two binomial coefficients.
+\begin{table}[htbp]
+\centering\small
+\caption{Selected minimal overlap rows for Corollary~\ref{cor:profile}.}\label{tab:profile}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\rho$ & $c(v)$ & $|v|$ & Number of words & Total weight\\
+\midrule
+$00$   &2&4&2&3\\
+$012$  &4&4&1&1\\
+$021$  &4&5&1&2\\
+$021$  &5&5&5&12\\
+$0231$ &6&6&3&8\\
+$1032$ &6&6&3&6\\
+\bottomrule
+\end{tabular}
+\end{table}
+For instance the two words for $00$ are $0011$ and $1001$, with two cuts and one cut respectively. The last two examples show that $d_*$ can exceed $w+1$.
+
+\section{Distributional separation under general bounds and in fixed chains}\label{sec:strong_gen}
+
+\subsection{Pre-window distribution tests}\label{sec:early}
+The only candidate lengths for strong separation strictly before $N_\beta$ admit two short tests. We give the details because a test using only nested copies would fail even for a constant high prefix. Throughout let $k\ge2$, $L=L_{k+1}<\infty$, and write $n_i=L+k+i$ for $i=1,2$. Use only lengths within the given bounds.
+
+\paragraph{Marked-alphabet openings.}
+For a template with more than $k$ distinct marked letters, let $t$ be the first position after which the threshold covers at least $k+1$ letters of the \emph{entire} marked alphabet, including those already used. It is unmarked and $t\ge L$. Indeed remove all marks through $t$ and restore the length with initial copies of the first unmarked letter. This leaves a high witness and frees every marked letter below its minimum. The same argument applies if the template has a prescribed ending.
+
+Suppose $h$ distinct marked letters have occurred before $t$. They are among the bottom $k$ ranks, and $p=k-h$ of those ranks remain. All tails starting before $t$ must read exactly the bottom $k$ ranks. If $h>0$, each must start in the first marked block and take all $h$ ranks of the earlier blocks. The total weight already earned is a number $\lambda$ multiplying the number of readings of the remaining $[p]$, with one empty reading at $p=0$. In the increasing test $\lambda$ is zero unless the earlier ranks are exactly the smallest $h$. Otherwise multiply the full increasing reading count on those blocks by the number of high witnesses before the first block covering the bottom $k$. Put $\lambda=0$ when $h=0$, treating all tails as new in that case.
+
+These earlier histories can be matched with the same $\lambda$. If the first block has capacity less than $k$ then $\lambda=0$ in both directions. Otherwise reflect the earlier allocations within the bottom $k$ ranks, reverse each earlier block and relabel it in order. Identify the remaining letters in order. When the first block has insufficient capacity simply keep the earlier history. The first $p$ stay below every subsequent threshold. New tails use $k$ ranks, so the upper cutoff on their maximum is unchanged, even for witnesses that are below the greatest threshold. More precisely, when $h>0$ a new tail must use a rank outside the bottom $k$, and when $h=0$ the alphabet itself did not change.
+
+\paragraph{Finite discrepancy sums.}
+For $i=1,2$ define $\mathcal J_i$ as follows, using $i=2$ only in the absence of a nested full occurrence at $n_1$. Use a stem of length $L+i$ and a set $S$ of $k$ unused letters strictly below the minimum of some nested copy ending at its last position. Let $c$ count all such copies for this $S$. Append $S$ in increasing order, and let $X$ count all full occurrences with outer high part in that orientation. Match the earlier history as above and append the corresponding $S$ in decreasing order. Let $Y$ count the outer occurrences in that orientation. Sum
+\begin{equation}\label{eq:flagNested}
+ \mathcal J_i=\sum q^X(1-q^c)(1-q^{Y-X}).
+\end{equation}
+Equivalently, one can count the two orientations separately before subtracting.
+
+The other two sums use actual increasing stems $u$ of length $L$ ending unmarked. Choose $d$ unused letters $S$ below $h(u)$, where $d=k$ or $k+1$. Use the union of $S$ and the marks in $u$ as the full marked alphabet. Require this alphabet to have size greater than $k$ and $t=L$. Write $B$ for the number of outer high witnesses in $u$ covering $S$, and use $p,\lambda$ as above.
+
+For $d=k+1$ let $A$ count the outer high witnesses covering the smallest $k$ of $S$ but not the largest. For each legal separator $z\ge h(u)$ at position $L+2$, let $A',B'$ count additional witnesses of the two types ending there, using only unmarked letters. Define $a=A+\ind{p\ge2}\lambda$ and $b=\ind{p<2}\lambda$. Sum
+\begin{equation}\label{eq:flagMix}
+ \mathcal D=\sum q^b\left(q^{a+B+B'}(1-q^{kB})(1-q^{A'})
+             -q^B(1-q^a)(1-q^B)(1-q^{B'})\right).
+\end{equation}
+For $d=k$ sum the contribution of an adjacent double
+\begin{equation}\label{eq:flagDouble}
+ \mathcal A=\sum q^\lambda(1-q^\lambda)(1-q^{2B})
+    \sum_{x=1}^k\beta_{L+x+1}\left(\ind{x\le p}-\ind{k+1-x\le p}\right).
+\end{equation}
+
+\begin{theorem}[Two tests before the critical window]\label{th:early}
+There is equality of distributions through $n_0'=L+k$. At $n_1$ the difference is $\mathcal J_1$, nonzero precisely if there is a nested full occurrence. If they still agree then
+\[
+  E_{n_2}=\mathcal J_2+\mathcal D+\mathcal A .
+\]
+If $\beta_{L+2}=\beta_{L+k+1}$, this last expression is nonzero exactly when there is a nested witness or some row of \eqref{eq:flagMix} has $A'>0$ or $a B'>0$. Without this equality the polynomial test itself applies.
+\end{theorem}
+
+\begin{proof}
+Any marked letter in a high copy supporting $k$ smaller tail letters must come strictly after $t$, since the threshold at its position covers it and the entire low tail. At the first possible nested length under consideration the nested copy must end immediately before the final $k$ positions. All nested copies supporting the prescribed ending are therefore included in $c$.
+
+Every mark between $t$ and the end of this copy lies above $S$. There is just one possible doubt, a mark before a final marked letter in the two available positions. If the earlier of these marks were not needed by the copy, the last mark could be moved into its place, since both are below a common threshold attained even earlier. The last $k$ letters could also move one place left under that threshold. This gives an earlier nested occurrence. The positions of $S$ and the preceding marks therefore transform as in the matched histories above. In particular $c$ is invariant, since no mark before $t$ can be used by such a copy. The sorted endings have the same old weight. Indeed, if $h>0$ at least one letter of $S$ lies outside the bottom $k$ ranks, so that its maximum and the larger marked letters are unchanged. With $h=0$ nothing changes. New outer tails wholly on $S$ have equal counts. Each eligible single mark above $S$ gives $k$ extra decreasing tails, and the only extra increasing tail could use two such marks when $k=2$. For each high witness its number of such pairs is strictly less than twice its number of eligible single marks if that number is positive. At least one outer witness covers a mark. Thus $Y>X$, proving \eqref{eq:flagNested} and strict positivity of its second moment whenever the table is nonempty.
+
+For the outer contribution, templates with at most $k$ ranks cancel by full-support reversal. Use the matched histories at $t$ in the other templates. The marginal on the first $p$ remaining ranks always cancels by allocation reflection within $[p]$ and block reversal. With fewer than $k$ remaining ranks no new tail is possible. One remaining block is handled by reversal. The remaining length is at most $k+2$. Let $d$ be the remaining alphabet size.
+
+If $d=k$, a new hit must take all ranks starting in the first remaining block. Here capacity means the number of the \emph{remaining} ranks under the threshold at the block in question. If the first capacity is too small there is no such hit. Otherwise reversal of a permutation, retaining the block sizes, pairs both counts. A repetition with two blocks forces $t=L$ and one separator. Conditional on a full chain, a nonadjacent repeat contributes one reading to the full chain and to $[p]$, since any repeated rank in $[p]$ encloses a smaller required rank. The number of expansions of a sorted permutation by such a repeat agrees in both directions by summing $\binom{j}{2}$ over the two compressed block sizes $j$. An adjacent double gives two full readings. The $[p]$ reading has multiplicity two precisely when the doubled rank is among these $p$. The only forbidden duplication is at compressed position $x$, where the first raw block has length $x$. Thus the decreasing excess of doubles in $[p]$ is $\ind{x\le p}-\ind{k+1-x\le p}$. Subtracting the old marginal gives the factor $(q^{2B}-1)(q^{2\lambda}-q^\lambda)$. The constant part of the separator count cancels by antisymmetry, giving \eqref{eq:flagDouble}.
+
+If $d>k$, two blocks require $d=k+1$, $t=L$, a permutation and one separator. When the initial capacity is at most $k$, the first new chain can only use $[k]$ and only if the capacity is $k$. Deleting the largest rank in that case leaves an arbitrary permutation of $[k]$. Its reversal pairs both initial-set tests. For a smaller capacity only the old marginal remains. For initial capacity $k$ this argument for the marginal uses the extra rank placed in the second block, at any fixed slot. A joint contribution with a later chain needs a singleton first block and the rest sorted. If its rank ranges over $[c]$ with $p\le c\le k$, the $[p]$ test succeeds for any rank above $p$ or the first required rank of $[p]$. When $c=k$ the full $[k]$ test succeeds only for its first required rank, which also passes $[p]$. All these joint counts agree, with the same largest rank in the second block.
+
+Finally at full capacity the calculation of Section~\ref{sec:outer} applies. If the first block has length greater than one, reverse the permutation. Otherwise use the sorted-suffix table there. For $p=0,1$ the old contribution is constant. For $2\le p\le k$ the $[p]$ test succeeds whenever $[k]$ does. Among rows with $[k]$ failing and just one general reading, it also succeeds for $k-p$ other first ranks in either direction. The increasing row with two readings and $[k]$ failing fails $[p]$ too. Consequently the additional successes cancel, and we can use weight $a$ on $[k]$ and shift by $b$. This proves \eqref{eq:flagMix}. Every nonzero outer term requires the entire budget $n_2$.
+
+On the stated flat interval $\mathcal A=0$. A nested term or a positive $A'$ gives a strictly positive second moment. Otherwise only negative triple products remain and these have the same strict sign on $0<q<1$ whenever $a B'>0$. This proves the last assertion.
+\end{proof}
+
+As a check on the need for $\mathcal D$, take $\R=\{000\}$, $k=2$ and three bounds $3$ followed by constant $5$. We have $L=6$. The only nonzero row of \eqref{eq:flagMix} has $u=222444$, $S=\{0,1,3\}$ and separator $4$. In fact three copies of a level at least $3$ occupy the last three positions. A partial copy requires three copies of the other level strictly above the two smallest available letters, forcing the displayed values. No nested copy is possible with only two new positions, since a marked letter would require three marked copies. At length $10$ the first difference is $-q(1-q)^2(1-q^3)$. Here the first two moments both agree.
+
+\subsection{Strong equivalence on a fixed alphabet}\label{sec:fixed}
+For a single high prefix even a constant bound has a closed strong test. Let $\rho$ have length $m$ and $w$ distinct letters. Write $a$ for the first position of its minimum, $z_0$ for the multiplicity of that minimum, and $r$ for the length of its last run of equal letters. Put $b_0=w+k$.
+
+\begin{theorem}[Constant bounds]\label{th:fixed}
+Let all position bounds be $b$ and let $k\ge2$. Strong equivalence holds exactly when $b\le b_0$. For $b>b_0$ the first distributional difference is at $m+k+\epsilon$, where the first applicable line gives
+\[
+ \epsilon=\begin{cases}
+ 1 & a=m,\\
+ 2 & a=m-1,\ \text{or } b\ge b_0+2,\ z_0=1
+         \text{ and }\rho_m\text{ is the unique }1,\\
+ 3 & \text{otherwise}.
+ \end{cases}
+\]
+The first moments agree at every length, for every $b$.
+\end{theorem}
+
+\begin{proof}
+If $b<b_0$ neither pattern fits. With $b=b_0$ there is no spare marked rank, so Theorem~\ref{th:all} gives equality. For $b>b_0$ we have $L=m$ and $R=\infty$.
+
+\paragraph{Offsets one and two.}
+At the first nested length choose a high witness $H$ for a mark of the nested copy. It is outer, since its minimum is above the mark and hence above the low tail, and an earlier nested witness would give a shorter word. The low tail occupies the last $k$ positions. Every preceding position belongs to $H$ or the nested copy, since on a fixed alphabet we may delete any other position without losing the chosen witnesses. In particular every mark before the tail belongs to the nested copy and exceeds the entire tail.
+
+With one extra position, the mark can only be the unique final minimum. With two, excluding that case, a mark immediately following the initial $H$ must be the first minimum, in the penultimate position. If the witness ends one step later, one gap is available. A final mark cannot equal an earlier letter. Unless it is the unique minimum, it is a unique $1$, with a single lower letter in the gap. This requires $b\ge b_0+2$. Conversely append a low letter to $H$ to replace the last minimum, or append a low letter followed by the old last letter or a second low copy as appropriate for $a=m-1$. For the gap case take $H=\rho+(k+2)$, insert $k$ immediately before its minimum and append $k+1$. Replacing the old minimum and last letter gives the desired copy. In all cases reserve the bottom $k$ letters. The two outer terms in Theorem~\ref{th:early} vanish, since $H$ has no earlier marks and every unmarked letter, including a separator, is at least the first threshold. This proves the first two lines.
+
+\paragraph{Offset three.}
+We now have $a\le m-2$ and neither of the earlier cases. At length $m+k+3$ the difference has the form
+\begin{equation}\label{eq:fixed}
+ E=\mathcal J+\mathcal D_1-\mathcal C .
+\end{equation}
+The terms are as follows.
+\begin{enumerate}
+\item The nested correction $\mathcal J$ is a sum of $q^X(1-q^c)(1-q^{Y-X})$ with $c>0$ and $Y>X$. Use each stem of length $m+3$ and each eligible $k$-set for its sorted ending, as in \eqref{eq:flagNested}. All marks before that ending exceed it by the deletion argument. For an outer witness with $s$ eligible marks there are at least $ks$ extra decreasing readings, and at most $\binom{s}{k}$ extra increasing readings. Here $s\le3$, so $ks>\binom{s}{k}$ for $s>0$. At least one witness has $s>0$.
+\item $\mathcal D_1$ is \eqref{eq:flagMix} for a first opening at $m+1$. There are no earlier marks. A nonzero term requires a letter $u$ strictly between the $k$th and $(k+1)$st ranks of $S$. It is outside a full copy $H$ of length $m$, so occurs once, and $H$ is obtained by deleting it. Thus $B=1$ and a row is
+\[
+ q^{A+1+B'}(1-q^k)(1-q^{A'})-q(1-q^A)(1-q)(1-q^{B'}).
+\]
+Such terms require $z_0=1$ and $b\ge b_0+2$. The full witness must end at position $m+1$, so $u$ is inserted before one of its $m$ letters. The separator is at least $\min H$ and $B'=\gamma(y)$ with the notation below. Every nonzero row has positive leading coefficient, since both products, with their displayed signs, do.
+\item For each initial $H$ and each set $S$ of $k+1$ lower letters, take all legal separators $y\ge\min H$. Put $\gamma(y)$ equal to the number of high copies ending at $y$ in $Hy$. Then
+\[
+ \mathcal C=\sum_{H,S,y}q^2(1-q)(1-q^{\gamma(y)}).
+\]
+In particular $\gamma(H_m)=r>0$.
+\end{enumerate}
+
+Here are details that the list is exhaustive. Use the first opening $t$ in Section~\ref{sec:early}. For $t\ge m+1$ the same remaining-length argument applies, with \eqref{eq:flagDouble} zero. A first opening at $m+1$ is unmarked and no earlier position could be marked. If $t=m$, all first $m$ entries form $H$. Every unmarked letter is at least its minimum. When the remaining alphabet is entirely below this minimum, distinct marks or adjacent repetitions are paired by complement in place. The only case with a nonadjacent repeat and two blocks is the last calculation of Section~\ref{sec:outer}. The common separator count is independent of the split, leaving just $-\mathcal C$.
+
+If one larger marked rank is added, there must be two blocks with just one separator and $k+2$ distinct ranks. The largest rank belongs to the second block. Complement the $k+1$ smaller ranks and compare slots for the largest. With at least two letters in the first block this preserves both counts on reflecting its slot within the second block. For a singleton first block write the smaller permutation as $v\pi$, with $|\pi|=k$. After complement the common readings count increasing $k$-chains in $v\pi$ with one fixed weight and in $\pi$ with another. The readings using the largest rank are paired at the two extreme slots by counting $(k-1)$-chains of $\pi$. The only other possible slots compare the indicators that the first or the last $k-1$ letters of $\pi$ are sorted. A sorted $\pi$ gives equality. For unsorted $\pi$ and $v=1$ use reverse-complement on its own alphabet, preserving the number of $(k-1)$-chains. For $v=2$ a common reading is possible exactly when deleting $1$ leaves $\pi$ sorted. In this subclass the two indicators select one placement each of $1$, last or second. For $v>2$ there is no common reading. The totals of the two indicators agree without any restriction on $\pi$, proving cancellation. This establishes \eqref{eq:fixed}.
+
+\paragraph{Separator multiplicity bounds.}
+When $\rho_m$ occurs more than once, $\gamma$ can be positive only at $y=H_m$, with value $r$. Indeed using the original alphabet forces the original word, and a new last level would be a singleton. When $\rho_m$ is a singleton, let $l$ be the longest final string of consecutive ranks, in either monotone order, all occurring only once in $\rho$. Then $\gamma(y)\le l$. To see this for a new $y$, a deleted position $i$ must carry a singleton, and deleting $i$ or $m$ from $\rho$ must give equal reductions. If $\rho_i<\rho_m$, comparing the two reductions from $i$ onward forces successively $\rho_i+1,\ldots,\rho_m$ at the following positions. None of the intermediate ranks can occur before $i$, since its two reduced values there would differ. The decreasing case is identical with the inequalities reversed. For an old $y$ we again have only $y=H_m$, giving one. Thus
+\[
+ \deg\mathcal C\le 3+g,\qquad
+ g=\begin{cases}r&\rho_m\text{ repeated},\\ l&\rho_m\text{ a singleton}.\end{cases}
+\]
+
+\paragraph{Minimal alphabet with a spare rank.}
+If $b=b_0+1$ there is a single $H,S$ in $\mathcal C$, only $\gamma(H_m)=r$ contributes, and $\mathcal D_1=0$. In a nested term the only possible marked value is the unique level between $H$ and the low tail. It must represent the minimum. Thus $a=m-2$ is necessary, with $H$ occupying the first $m$ positions. Such a term is $q^X(1-q^c)(1-q^{k z_0})$. Cancellation would require $r=k z_0\sum c$ by division by $(1-q)^2$ and evaluation at $1$. Since $r\le3$ and $z_0=3$ if $r=3$, this can only occur for $k=2,z_0=1,r=2$, with a single term and $c=1$. Equality of the two polynomials would then also force $X=2$. In that case the two letters after the mark are equal. If they are $H_m$ there are at least six outer readings, by choosing two of four copies. If not, no new full high copy can end there, so $X=1$. This excludes cancellation.
+
+\paragraph{Repeated minimum, $b\ge b_0+2$.}
+Here $\mathcal D_1=0$. If $a=m-2$, repeat a fresh minimum $z_0$ times after $H$, followed when $z_0=2$ by $H_m$. This nested term has degree at least $1+kz_0+1$, greater than $3+g$ since $g=3$ or $1$, respectively. If $a<m-2$, the first minimum of a nested copy precedes every possible mark. All its copies must be outside the witnessing $H$. Only two positions besides a mark are available. Thus $z_0=2$ and the mark must be a unique final $1$. If this does not occur, $-\mathcal C$ remains alone. Otherwise insert two copies of $k$ immediately before the minimum run of $H=\rho+(k+2)$ and append $k+1$. The original $H$ and the copy replacing its minimum run give $X\ge2$. For the nested copy omit the old minimum run and any one of the final $l$ singleton ranks. This final string descends to $1$ if $l>1$, so every omission works. Hence $c\ge l$ and $Y+c\ge 2+k+l>3+l$.
+
+\paragraph{Unique minimum, $b\ge b_0+2$.}
+Choose $u$ just before the minimum of $H$ in a row of $\mathcal D_1$, with $k$ letters below $u$ and one strictly between $u$ and $H$. Then $A\ge1$. With $y=H_m$ we have $B'=r$ and $A'\ge1$ by using $u$ in place of the old minimum. The degree is at least $k+3+r$. This suffices if the last rank repeats or if $l\le2$. If $a=m-2$ the only other case has $l=3$, ending in $0,1,2$. Then $A\ge3$ by omitting any of those three ranks, again giving degree greater than $3+l$.
+
+For $b\ge b_0+3$ we can also realize the largest $\gamma$ in $\mathcal C$ together with this inserted $u$, since $Hy$ uses at most $w+1$ levels. Then $B'=\max\gamma$ and $A'\ge1$. Indeed an omission giving $B'$ occurs at or after the minimum, by the final-string argument, and the new minimum in that copy can be replaced by $u$. This gives degree greater than $\deg\mathcal C$, as the positive factor then reaches at least $k+3+\max\gamma$.
+
+Only $b=b_0+2$, $a<m-2$, a singleton final rank and $l\ge3$ remain. There is no nested term. The first minimum of a nested copy would have to occupy a gap of $H$, leaving at most one other distinct level outside $H$ and the tail. The mark would be rank $1$ of the nested copy, at one of its last two positions. A final unique $1$ was excluded at offset two. A penultimate $1$ cannot belong to a final singleton string of length at least three unless the preceding rank is $0$, contrary to $a<m-2$.
+
+We finish by taking the coefficient of $q$. In a nonzero row of $\mathcal D_1$ all $b_0+2$ ranks are used already by $H,u,S$, uniquely fixing their values. The separator belongs to $H$. Inserting $u$ immediately before or after the minimum and taking $y=H_m$ gives two negative contributions. A positive one requires $A=B'=0$, $A'>0$. For a copy counted by $A'$, the insertion position of $u$ must be one of $a,a+1,a+2$, as it is the minimum and two letters of $H$ are omitted. The first two positions give $A>0$. In the last case the new copy uses all but one of the $w$ levels of $H$, together with $u$, so $y$ can be $H_m$ or the immediately preceding level in the alphabet of $H$. Only the latter has $B'=0$. There is at most one positive contribution. Thus the coefficient is negative. This concludes the proof.
+\end{proof}
+
+\subsection{Pairwise strong separation in a fixed chain}\label{sec:pairs}
+The first-moment test in Corollary~\ref{cor:chain} works for an entire prefix family. For a single prefix we can also determine the first strong separation for \emph{every pair}. Remove its last letter and reduce as long as that last letter is the unique minimum. Write $\rho=\sigma\ominus D_r$ for the result, allowing $\sigma$ empty. Use $s(\varnothing)=-1$ only in this subsection. Put $m=t+r$ and
+\[
+ Z_k=\sigma\ominus D_{m-k}\ominus I_k,\qquad
+ n_0=s(\sigma)+2m+1,\qquad 1\le k\le t.
+\]
+The subscript in $Z_k$ specifies the increasing part. Define $b(w)$ using the core $\sigma$ at its shortest seed length. For an empty core use a single weight $b=1$.
+
+\begin{theorem}[Pairwise strong separation]\label{th:pairs}
+For $1\le a<b\le t$ the first strong separation of $Z_a,Z_b$ is as follows.
+\begin{enumerate}
+\item For $a=1,b=m$ (which forces $r=0$, so $\sigma=\rho$ is nonempty), use Theorem~\ref{th:first} on the core.
+\item For $a\ge2$ and $a+b=m$, the length is $n_0+3$. At that length
+\begin{equation}\label{eq:pairgap}
+ M_{n_0+3,2}(Z_a)-M_{n_0+3,2}(Z_b)=2(b-a)\,\Lambda(\sigma)>0.
+\end{equation}
+\item In all other cases the length is $n_0+2$, and the second moment suffices.
+\end{enumerate}
+\end{theorem}
+
+We specify the positive integer $\Lambda$. For a nonempty core write $s=s(\sigma)$. In a seed $w$ let $w^+$ add one to all nonnegative entries and leave sentinels fixed. For a word $u$ count occurrences of $\sigma$ on its nonnegative positions, writing $v(u)$ for the count, $e(u)$ for the count ending at its last position, and $v_a(u)$ for the count of minimum $a$. Define
+\begin{align}
+ W_0&=\sum_{w\in\Sg_s}v(w)
+   \sum_{\substack{0\le x\le s+2\\w^+0x\ {\rm clean}}}
+        (1+\ind{x=0})\,e(w^+0x),\label{eq:W0}\\
+ Z_0&=\sum_{\substack{w\in\Sg_{s+2}\\0\in w,\ 1\notin w}}
+            v_2(w)\,v_0(w1),\qquad
+ \Lambda(\sigma)=W_0+Z_0 .\notag
+\end{align}
+We set $\Lambda(\varnothing)=3$. For $W_0>0$ take a tight seed and repeat its last letter after the inserted zero. The old final position was used by every tight occurrence, so replacing it by this new position works. For example $\Lambda(00)=5$, $\Lambda(01)=17$ and $\Lambda(021)=62$.
+
+\begin{proof}
+Let $j=m-k$. At length $n_0+2$ the difference relative to the all-decreasing tail, in the order $F_{Z_1}-F_{Z_k}$, is zero for $k=1$ or $j=0$. Otherwise it is
+\begin{equation}\label{eq:pairfirst}
+ \sum_w q^{b(w)}(1-q^{j b(w)})(1-q^{k b(w)}).
+\end{equation}
+In fact the tight high witness consists of a lifted core and $j$ descending letters. One more minimum can replace the end of the high part in $j$ ways per core occurrence, by omitting one descending letter. There are no further readings. A copy of a nonempty core ending at the first of these descending letters would end with a unique minimum. For the empty core the same count is immediate. Apply \eqref{eq:full} with $\delta=2$. The second-moment gap is $2jk\sum b(w)^2$. Since $k(m-k)$ agrees at two distinct interior indices precisely when they sum to $m$, only the claimed symmetric case remains.
+
+\paragraph{Reduction to crossing pairs.}
+Let $j,k\ge2$, $m=j+k$, and $s=s(\sigma)$, including $s=-1$ for an empty core. Put $g=s+m+2$, $l=g+j$ and $n=l+k+2=n_0+3$. Call a copy of $\sigma\ominus D_j$ a high copy. Use ordered pairs of full occurrences to compute the second moment. Pairs with two outer high copies cancel by Lemma~\ref{lem:outer}. A nested high copy able to support the final $k$ letters must use its mark at its last position $a$, with value $z\ge k+1$. Indeed the earliest possible mark of this size is $l+1$, when it can only be $k+1$. If followed by one more high letter it would have to decrease, since $j\ge2$. Thus $a=l+1$ or $l+2$. If $z=k+1$, no preceding positive letter is below $z$, since all letters $1,\ldots,k$ are required later. A preceding copy of $z$ itself is possible just at $l+1$ when $a=l+2$. If $z=k+2$, a witnessing high copy of minimum at least $k+3$ is tight at $l+1$. In particular it occupies both positions $l,l+1$ and their values exceed $z$. No larger $z$ is possible.
+
+Pairs having both tails after both high copies cancel. If the later high copy ends at $l+2$, the last $k$ letters must be sorted and reversal suffices. If it ends at $l+1$ the mark is $k+1$. Its low tail uses $[k]$ and there is at most one additional position. All earlier high minima are at most $k+2$ by the bounds. An extra letter at least $k+2$ is irrelevant and we reverse the low readings by the full-support rule. Otherwise reverse the whole final $k+1$ positions. These operations preserve the two selected high copies and their status. If a nested copy ends first, its tail cannot start before or at the end of the other copy, since that end would have to be below $k+1$.
+
+In a remaining pair the earlier high copy ends at $t<a$ and its tail starts at or before $a$. A high copy supporting $k$ letters cannot end before $l-1$. If $z=k+1$, every possible starting value is at least $z$. If $z=k+2$, the only candidate start positions before $a$ are $l,l+1$, both above $z$. Hence the earlier high minimum exceeds $z$, forcing $t\ge l$. This earlier high copy is outer and witnesses the mark. We have precisely
+\[
+ (t,a)=(l+1,l+2),\quad(l,l+2),\quad(l,l+1)
+ \qquad\text{(cases A, B, C).}
+\]
+None of these pairs is possible for an increasing tail. In cases A and B its start is at least $z$ and the final $k$ letters are smaller. In case C it must start with $z=k+1$ below a minimum $k+2$. Write $D(j,k)$ for the count of these pairs with the earlier copy distinguished, in the decreasing orientation. The second-moment difference $M_{n,2}(Z_1)-M_{n,2}(Z_k)$ is $2D(j,k)$, since the two copies can be ordered in two ways.
+
+\paragraph{Crossing counts.}
+We give the details to exhibit the terms that survive interchange. First suppose the core is nonempty. In the sums over tight seeds of the core put
+\[
+ S=\sum_w b(w)^2,\quad
+ C=\sum_w b(w)^2\#\{x\in[0,s]:wx\text{ clean}\},\qquad
+ U'=\sum_w b(w)\sum_{\substack{0\le x\le s\\wx\ {\rm clean}}} e(wx).
+\]
+An auxiliary count $D'$ is independent of $j,k$ at fixed $m$. It sums over clean stems of length $g+1$ with a distinguished core ending there and a choice of $m+1$ unused positive letters below its minimum. Weight each by the number of core copies above the largest chosen letter. Finally put
+\[
+ Z(u)=2u(2u-1)+u\C u2+u-1.
+\]
+This counts a descending $u$-chain and a descending $(u-1)$-chain in a clean word of length $u+1$ on $u$ letters. An adjacent repeat gives two full readings and $2u-1$ shorter ones. There are $\C u2$ nonadjacent insertions of a later copy across smaller letters. Each gives one full reading and $u$ shorter ones, with one additional shorter reading for each of the $u-1$ insertions spanning just one position.
+
+The three contributions to $D(j,k)$ are
+\begin{align}
+ D_A={}&jkD'+kZ_0+k W_0+jkU'\notag\\
+ &+k\left((Z(j)-j(j+1))S+j^2 C+j\C j2 S\right),\label{eq:A}\\
+ D_B={}&jk\big(C+(2j+3)S\big),\label{eq:B}\\
+ D_C={}&jk\left((k+1)(C+(2j+2)S)+\C{k+1}2 S\right)+jZ(k)S.\label{eq:C}
+\end{align}
+
+To verify these counts, in B and C the earlier core ends at $g$, with minimum $m+2$. It is followed by the descending $j$ levels $m+1,\ldots,k+2$. The mark is $z=k+1$. In B the extra position is between these $j$ levels and $z$. It may repeat $z$ (giving $2k$ earlier tail readings), repeat any of the $j$ levels, or have a higher value ($c+j$ choices, where $c$ is the seed count used in $C$). Every other case gives $k$ earlier readings. The later high copy has $j$ readings per core occurrence by omission. For an extra copy of level number $i$ in the descending list it has a further $\C{i-1}{j-2}$ readings. These sum to $j$. A higher value cannot be used in this shorter descending part, since no core in the tight stem lies wholly above it. This gives \eqref{eq:B}.
+
+In C the mark immediately follows the $j$ levels. There are $j$ readings per core for the later high copy. The additional position after $z$ may have value at least $z$ after $i$ of the final $k$ low letters, with $c+2j+2+i$ choices, $0\le i\le k$. The earlier tail uses $z$ and $k-1$ of these low letters. Otherwise the additional position repeats one of the low letters, giving $Z(k)$ joint readings. This proves \eqref{eq:C}.
+
+In A there are $k$ earlier tail choices, taking $z$ and $k-1$ of the final $k$ letters. If the earlier core ends at $g+1$, the chosen $m+1$ letters are read in descending order. A second core above all of them gives $j$ readings, hence $jkD'$. To give any other reading it must have a minimum strictly between the top two chosen letters and can use at most the first chosen letter. Indeed a later ending leaves fewer than $j-1$ positions before $z$, and the top letter alone cannot be a new unique minimum. The only possible gap is at $m+1$ with top letter $m+2$, by the upper bound $m+3$ for the earlier core minimum. Delete the initial $m+1$ zeros and lower positive letters by $m+1$. This gives exactly $Z_0$ in \eqref{eq:W0}, including copies ending at the top letter.
+
+Otherwise the earlier core ends at $g$. Insert one extra letter after $i$ of the $j$ descending levels, $0\le i<j$. If the second core is also in the tight stem, a higher insertion has $c+i$ choices and gives $j$ shorter descending readings. A low insertion repeats a level. The total joint count is $Z(j)$ minus the cases where the distinguished full reading omits the last position. Those are the $j$ choices of a final duplicate, giving $j(j+1)$ shorter readings in sum. If the second core ends at $g+1$, the extra letter is high, giving $jU'$ before the factor $k$. If it ends at $g+2$ the first new position must be the top descending level. The next position either repeats that level (two choices of its distinguished copy) or is higher. These are exactly $W_0$ in \eqref{eq:W0}. Ending with a new unique minimum is excluded throughout. This completes \eqref{eq:A}.
+
+Adding \eqref{eq:A}--\eqref{eq:C}, the terms other than $k(W_0+Z_0)$ are
+\begin{multline*}
+ jk\left(D'+U'+(m+2)C+
+ \left(\C{j+1}2+\C{k+1}2+2+2(j+1)(k+1)\right)S\right)\\
+ +(kZ(j)+jZ(k))S .
+\end{multline*}
+These are symmetric. Thus $D(j,k)-D(k,j)=(k-j)\Lambda(\sigma)$.
+
+\paragraph{Empty core.}
+Here $g=m+1$. The same bookkeeping uses $S=1,C=U'=0$. In the tight case the stem is $0^g$. For A with the first descending letter at $g+1$, take the insertions $1\le i<j$ above. The omitted $i=0$ duplicate is counted instead when the first letter is delayed and has value $g$. Its initial gap also permits one more zero, giving $j$ shorter readings. A high insertion can now be used as the first of the $j-1$ shorter letters. At $i=1$ this contributes $j-1$ and at $i=2$ it contributes two. For $j=2$ the latter two come from B instead, before the common factor $k$.
+
+If the first letter is delayed and has value $g+1$, the $g$ descending letters omit one rank $h$ from $[g+1]$ with $h\le g$. The preceding $g+1$ positions are zeros followed by $0$ through $g+1-h$ copies of $h$. Each option gives $j$ readings omitting all preceding letters. For $h=g$ there are $j-1$ further readings, and for $h=g-1$ there are $1+2=3$ further readings. Smaller $h$ cannot be used. Thus, besides symmetric terms, the total extra is $k((j-1)+2+(j-1)+3)=k(2j+3)$. Subtraction gives $3(k-j)$ as asserted. This proves~\eqref{eq:pairgap} and the theorem.
+\end{proof}
+
+\section{Conclusion}\label{sec:conclusion}
+We have characterized ordinary and strong Wilf equivalence between increasing and decreasing low tails of arbitrary length $k$ below any finite family of clean high prefixes on $010$-avoiding inversion sequences, obtaining exact first separating lengths, a $k$-independent finite formula for the full discrepancy polynomial, and real power-sum monotonicity with an exact criterion for second-moment failures. We further extended the avoidance and first-moment criteria to arbitrary positive nondecreasing position bounds, derived finite overlap and single-prefix strong criteria on fixed alphabets, and determined all pairwise first strong separations in the structured chain $\R\ominus D_{t-k}\ominus I_k$.
+
+\section*{Data and code availability}
+The accompanying Lean~4.36.0 formalization of core structural lemmas, Rust and Python finite-verification programs, verification logs, and datasets accompany this manuscript in the supplementary archive (with SHA-256 manifest verification via \texttt{verify.py}). The separate length-four classification~\cite{wang} is archived independently on Zenodo.
+
+\section*{Declaration of generative AI use}
+The author used large language model coding assistants (OpenAI Codex) to assist with exploratory calculations, computational verification scripts, Lean~4 formalization, and manuscript editing. All general theorems are proved mathematically in the text, and all finite checks and formal modules were independently re-verified. The author takes full responsibility for the content of the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{auli}
+J.~S. Auli and S.~Elizalde.
+Consecutive patterns in inversion sequences.
+\emph{Discrete Math. Theor. Comput. Sci.} \textbf{21} (2) (2019), \#6.
+\doi{10.23638/DMTCS-21-2-6}.
+
+\bibitem{bwx}
+J.~Backelin, J.~West and G.~Xin.
+Wilf-equivalence for singleton classes.
+\emph{Adv. in Appl. Math.} \textbf{38} (2) (2007), 133--148.
+\doi{10.1016/j.aam.2004.11.006}.
+
+\bibitem{cjm}
+D.~Callan, V.~Jel\'{\i}nek and T.~Mansour.
+Inversion sequences avoiding a triple of patterns of 3 letters.
+\emph{Electron. J. Combin.} \textbf{30} (3) (2023), \#P3.19.
+\doi{10.37236/11603}.
+
+\bibitem{corteel}
+S.~Corteel, M.~A. Martinez, C.~D. Savage and M.~Weselcouch.
+Patterns in inversion sequences I.
+\emph{Discrete Math. Theor. Comput. Sci.} \textbf{18} (2) (2016), \#2.
+\doi{10.46298/dmtcs.1323}.
+
+\bibitem{hong}
+L.~Hong and R.~Li.
+Length-four pattern avoidance in inversion sequences.
+\emph{Electron. J. Combin.} \textbf{29} (4) (2022), \#P4.37.
+\doi{10.37236/10948}.
+
+\bibitem{kratt}
+C.~Krattenthaler.
+Growth diagrams, and increasing and decreasing chains in fillings of Ferrers shapes.
+\emph{Adv. Appl. Math.} \textbf{37} (2006), 404--431.
+
+\bibitem{mansour}
+T.~Mansour and M.~Shattuck.
+Pattern avoidance in inversion sequences.
+\emph{Pure Math. Appl.} \textbf{25} (2) (2015), 157--176.
+\doi{10.1515/puma-2015-0016}.
+
+\bibitem{testart}
+B.~Testart.
+Completing the enumeration of inversion sequences avoiding one or two patterns of length 3.
+\emph{Electron. J. Combin.} \textbf{32} (4) (2025), \#P4.46.
+\doi{10.37236/13750}.
+
+\bibitem{wang}
+J.~Wang.
+\emph{Wilf Equivalence of Length-Four Patterns on 010-Avoiding Inversion Sequences: Formal Proofs in Lean 4}.
+Software and data, v1.1.0, Zenodo (2026).
+\doi{10.5281/zenodo.25649643}.
+
+\bibitem{yan}
+C.~Yan and Z.~Lin.
+Inversion sequences avoiding pairs of patterns.
+\emph{Discrete Math. Theor. Comput. Sci.} \textbf{22} (1) (2020), \#23.
+\doi{10.23638/dmtcs-22-1-23}.
+
+\bibitem{yildirim}
+G.~\Yildirim.
+Enumeration of inversion sequences avoiding 010 and some patterns of length four.
+\emph{Hacet. J. Math. Stat.} \textbf{55} (4) (2026), 1677--1687.
+\doi{10.15672/hujms.1785478}.
+\end{thebibliography}
+\end{document}

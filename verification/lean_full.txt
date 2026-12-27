@@ -1,0 +1,21 @@
+Lean source SHA-256 b7c3e466e9e6e385cab0f4fff12b9edd4d6fa168020d2fbc0d2bd0710a17fdc8
+[1/10] build  Wilf.Basic                    1.66s    467.73 MiB
+replay Wilf.Basic                    2.78s    433.64 MiB
+[2/10] build  Wilf.Reflect                  1.39s    484.35 MiB
+replay Wilf.Reflect                  3.90s    435.54 MiB
+[3/10] build  Wilf.Tail                     2.78s    476.21 MiB
+replay Wilf.Tail                     5.17s    435.43 MiB
+[4/10] build  Wilf.Shape                    2.18s    478.76 MiB
+replay Wilf.Shape                    5.19s    435.87 MiB
+[5/10] build  Wilf.Fill                     2.62s    483.04 MiB
+replay Wilf.Fill                     5.19s    437.03 MiB
+[6/10] build  Wilf.Flag                     2.51s    477.82 MiB
+replay Wilf.Flag                     5.29s    436.79 MiB
+[7/10] build  Wilf.Kernel                   2.81s    480.52 MiB
+replay Wilf.Kernel                   5.32s    435.86 MiB
+[8/10] build  Wilf.Weighted                 2.52s    474.00 MiB
+replay Wilf.Weighted                 5.45s    441.02 MiB
+[9/10] build  Wilf.Moments                  5.90s    555.71 MiB
+replay Wilf.Moments                  6.79s    473.65 MiB
+[10/10] build  Wilf                          2.44s    462.90 MiB
+PASS 10 targets, 28 axiom reports, replay=True, 71.94s

@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+title: "Monotone Low Tails in 010-Avoiding Inversion Sequences: General Theory, Lean 4 Formal Proofs, and Computational Verification"
+message: "If you reference this manuscript, Lean 4 formalization, or verification datasets, please cite this repository."
+type: software
+version: "1.0.0"
+date-released: "2026-12-26"
+license: MIT
+repository-code: "https://github.com/Jin-cpu/wilf-general-monotone-tails-lean4"
+url: "https://github.com/Jin-cpu/wilf-general-monotone-tails-lean4"
+authors:
+  - alias: "Jin-cpu"
+    family-names: "Wang"
+    given-names: "Jing"
+    email: "220261020419@ncepu.edu.cn"
+    affiliation: "North China Electric Power University"
+abstract: >-
+  General characterization of ordinary and strong Wilf equivalence between increasing and
+  decreasing low tails of arbitrary length k below any finite family of 010-avoiding high
+  prefixes on 010-avoiding inversion sequences and under arbitrary positive nondecreasing
+  position bounds, together with exact first separating lengths, a k-independent finite
+  discrepancy polynomial formula, real power-sum monotonicity and second-moment failure
+  characterization, fixed-alphabet overlap and strong criteria, Lean 4.36.0 formalization
+  (zero Mathlib, zero sorry, zero native_decide, standard axioms only), and independent
+  Rust and Python verification suites.
+keywords:
+  - inversion sequences
+  - pattern avoidance
+  - Wilf equivalence
+  - strong Wilf equivalence
+  - occurrence distributions
+  - monotone tails
+  - enumerative combinatorics
+  - Lean 4
+  - formal verification

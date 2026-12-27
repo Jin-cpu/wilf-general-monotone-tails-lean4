@@ -1,0 +1,17 @@
+3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+PASS compile-direct       1.54s   220.83 MiB rows=-
+PASS compile-support      1.46s   221.44 MiB rows=-
+PASS standard.tsv       116.47s    21.59 MiB rows=81
+PASS flags.tsv            2.02s    12.23 MiB rows=26
+PASS platforms.tsv       46.88s    12.17 MiB rows=43
+PASS bounds.tsv          27.30s    12.11 MiB rows=76
+PASS late.tsv             3.82s    12.00 MiB rows=62
+PASS early.tsv           38.29s    30.55 MiB rows=373
+PASS pairs.tsv           75.52s    11.63 MiB rows=48
+PASS fixed.tsv           20.76s    24.39 MiB rows=125
+PASS profile.tsv         12.18s    11.12 MiB rows=31
+PASS blocks.tsv           0.64s     8.92 MiB rows=36
+PASS fibres.txt           8.49s     7.56 MiB rows=4
+PASS constant.tsv         2.42s     8.83 MiB rows=9
+Generated all requested tables.

@@ -1,0 +1,29 @@
+declaration	axioms
+Wilf.Flag.catalogue_spec	Classical.choice, Quot.sound, propext
+Wilf.Flag.pair	Classical.choice, Quot.sound, propext
+Wilf.Flag.swap	Classical.choice, Quot.sound, propext
+Wilf.Flag.swap_monotone	Classical.choice, Quot.sound, propext
+Wilf.Kernel.step_G	Classical.choice, Quot.sound, propext
+Wilf.Kernel.step_H	Classical.choice, Quot.sound, propext
+Wilf.Kernel.step_W	Classical.choice, Quot.sound, propext
+Wilf.Kernel.step_alpha	Classical.choice, Quot.sound, propext
+Wilf.Kernel.vandermonde	Quot.sound, propext
+Wilf.Kernel.weight_cubic	Classical.choice, Quot.sound, propext
+Wilf.Kernel.weight_g	Classical.choice, Quot.sound, propext
+Wilf.Kernel.weight_h	Classical.choice, Quot.sound, propext
+Wilf.Moments.constant_failure	Classical.choice, Quot.sound, propext
+Wilf.Moments.constant_square_iff	Classical.choice, Quot.sound, propext
+Wilf.Moments.early_positive	Quot.sound, propext
+Wilf.Moments.first_formula	Classical.choice, Quot.sound, propext
+Wilf.Moments.parity	Classical.choice, Quot.sound, propext
+Wilf.Moments.pow_convex	Classical.choice, Quot.sound, propext
+Wilf.Moments.power_unbounded	Classical.choice, Quot.sound, propext
+Wilf.Moments.power_unique_zero	Classical.choice, Quot.sound, propext
+Wilf.Moments.square_formula	Classical.choice, Quot.sound, propext
+Wilf.Moments.strictly	Classical.choice, Quot.sound, propext
+Wilf.Moments.unique_zero	Classical.choice, Quot.sound, propext
+Wilf.wilf1101	Classical.choice, Quot.sound, propext
+Wilf.wilf2012	Classical.choice, Quot.sound, propext
+Wilf.wilf2201	Classical.choice, Quot.sound, propext
+Wilf.wilf2301	Classical.choice, Quot.sound, propext
+Wilf.wilf3201	Classical.choice, Quot.sound, propext

@@ -1,0 +1,17 @@
+# Lean 4 & Rust & Python build caches
+lean/.lake/
+.lake/
+*.olean
+*.ilean
+target/
+__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.toc
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.DS_Store
+Thumbs.db

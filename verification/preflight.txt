@@ -1,0 +1,15 @@
+pdf 29 pages, internal links 107 links ['https://doi.org/10.37236/11603', 'https://doi.org/10.5281/zenodo.25649644', 'mailto:220261020419@ncepu.edu.cn']
+source 59 labels 101 references
+lean source b7c3e466e9e6e385cab0f4fff12b9edd4d6fa168020d2fbc0d2bd0710a17fdc8 builds 10 replays 9 axioms 28
+tables 12 matched twice
+offset counts {2: 23, 3: 24, 4: 34}
+README relative links and clean directory PASS
+expansion.py 021 3 14
+expansion.py 00000 2 14
+expansion.py 021,101 3 14
+pairs.py 00 5 2 3 16
+early.py 000 2 3,3,3,5,5,5,5,5,5,5 10
+alphabet.py 021 2 6 8
+alphabet.py 021 2 7 7
+profile.py 021 3 10 [11, 32]
+PASS
