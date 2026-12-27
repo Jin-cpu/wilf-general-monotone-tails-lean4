@@ -1,0 +1,3 @@
+✔ [2/3] Built Wilf.Basic (1.4s)
+Build completed successfully (3 jobs).
+[safe_lean] status=OK exit=0 elapsed=1.54s PeakJobMemoryUsed=467.73MB PeakProcessMemoryUsed=450.70MB limit=4096MB

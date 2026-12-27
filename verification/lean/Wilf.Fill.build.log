@@ -1,0 +1,9 @@
+ℹ [4/11] Replayed Wilf.Reflect
+info: Wilf/Reflect.lean:251:0: 'Wilf.wilf1101' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf/Reflect.lean:252:0: 'Wilf.wilf2012' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10/11] Built Wilf.Fill (2.2s)
+info: Wilf/Fill.lean:215:0: 'Wilf.wilf2201' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf/Fill.lean:216:0: 'Wilf.wilf2301' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf/Fill.lean:217:0: 'Wilf.wilf3201' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (11 jobs).
+[safe_lean] status=OK exit=0 elapsed=2.46s PeakJobMemoryUsed=483.04MB PeakProcessMemoryUsed=465.20MB limit=4096MB

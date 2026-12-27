@@ -1,0 +1,33 @@
+ℹ [4/22] Replayed Wilf.Reflect
+info: Wilf/Reflect.lean:251:0: 'Wilf.wilf1101' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf/Reflect.lean:252:0: 'Wilf.wilf2012' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10/22] Replayed Wilf.Fill
+info: Wilf/Fill.lean:215:0: 'Wilf.wilf2201' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf/Fill.lean:216:0: 'Wilf.wilf2301' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf/Fill.lean:217:0: 'Wilf.wilf3201' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [20/22] Built Wilf (1.0s)
+info: Wilf.lean:8:0: 'Wilf.Flag.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:9:0: 'Wilf.Flag.catalogue_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:10:0: 'Wilf.Flag.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:11:0: 'Wilf.Flag.swap_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:12:0: 'Wilf.Kernel.vandermonde' depends on axioms: [propext, Quot.sound]
+info: Wilf.lean:13:0: 'Wilf.Kernel.weight_g' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:14:0: 'Wilf.Kernel.weight_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:15:0: 'Wilf.Kernel.weight_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:16:0: 'Wilf.Kernel.step_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:17:0: 'Wilf.Kernel.step_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:18:0: 'Wilf.Kernel.step_alpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:19:0: 'Wilf.Kernel.step_W' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:20:0: 'Wilf.Moments.pow_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:21:0: 'Wilf.Moments.early_positive' depends on axioms: [propext, Quot.sound]
+info: Wilf.lean:22:0: 'Wilf.Moments.strictly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:23:0: 'Wilf.Moments.unique_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:24:0: 'Wilf.Moments.power_unique_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:25:0: 'Wilf.Moments.power_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:26:0: 'Wilf.Moments.first_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:27:0: 'Wilf.Moments.square_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:28:0: 'Wilf.Moments.constant_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:29:0: 'Wilf.Moments.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf.lean:30:0: 'Wilf.Moments.constant_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (22 jobs).
+[safe_lean] status=OK exit=0 elapsed=2.28s PeakJobMemoryUsed=462.90MB PeakProcessMemoryUsed=443.03MB limit=4096MB

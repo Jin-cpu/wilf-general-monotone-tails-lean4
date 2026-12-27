@@ -1,0 +1,5 @@
+ℹ [4/5] Built Wilf.Reflect (1.1s)
+info: Wilf/Reflect.lean:251:0: 'Wilf.wilf1101' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Wilf/Reflect.lean:252:0: 'Wilf.wilf2012' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (5 jobs).
+[safe_lean] status=OK exit=0 elapsed=1.30s PeakJobMemoryUsed=484.35MB PeakProcessMemoryUsed=467.08MB limit=4096MB
