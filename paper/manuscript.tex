@@ -13,14 +13,12 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{definition}
-\newtheorem{example}[theorem]{Example}
 \newcommand{\R}{\mathcal R}
 \newcommand{\Sg}{\mathcal S}
 \newcommand{\I}{\mathrm I}
 \newcommand{\D}{\mathrm D}
 \newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
 \newcommand{\C}[2]{\binom{#1}{#2}}
-\newcommand{\inc}[2]{\nabla_{#1}#2}
 \newcommand{\Yildirim}{Y{\i}ld{\i}r{\i}m}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi.org/#1}}}
 \DeclareMathOperator{\red}{red}
@@ -47,18 +45,18 @@ We compare an increasing and a decreasing tail of $k$ distinct letters below a f
 \section{Introduction}\label{sec:intro}
 An \emph{inversion sequence} of length $n$ is a word $e=e_1\cdots e_n$ of nonnegative integers satisfying $0\le e_i<i$ for $1\le i\le n$. Classical pattern avoidance in inversion sequences was introduced by Corteel, Martinez, Savage and Weselcouch~\cite{corteel} and Mansour and Shattuck~\cite{mansour}, and has since become an active area of enumerative combinatorics. In particular, inversion sequences avoiding $010$ (which we call \emph{clean} words) form a structured ambient class whose paired pattern avoidances have been studied extensively; see, for instance, Yan and Lin~\cite{yan} and Testart~\cite{testart} for length-three patterns.
 
-For permutations, Backelin, West and Xin~\cite{bwx} proved that replacing an increasing prefix by a decreasing one of the same length preserves Wilf equivalence for arbitrary tail length, and Krattenthaler~\cite{kratt} gave a growth-diagram proof via fillings of Ferrers shapes. For unrestricted inversion sequences, Hong and Li~\cite[Conjecture~20]{hong} raised the Wilf equivalence of $3012$ and $3201$, and Callan, Jel\'{\i}nek and Mansour~\cite[Corollary~16 and Example~18]{cjm} applied Ferrers-filling methods to establish the single-pattern equivalences $3012\sim 3210\sim 3201$ and $2201\sim 2210$ (and more generally arbitrary monotone tails under conservative restrictions). Turning to joint avoidance with $010$, \Yildirim~\cite{yildirim} enumerated eight length-four patterns on $010$-avoiding inversion sequences and listed six candidate Wilf-equivalent pairs, including $(3012,3201)$. In the complete length-four classification on $010$-avoiding inversion sequences~\cite{wang}, five of those six pairs were shown to be Wilf equivalent, while the unrestricted chain $3012\sim 3210\sim 3201$ splits into $3201\sim 3210$ and the singleton $3012$, with $A_{12}(3012)-A_{12}(3201)=3$ as the first ordinary discrepancy.
+For permutations, Backelin, West and Xin~\cite{bwx} proved that replacing an increasing prefix consisting of the smallest $k$ letters by the corresponding decreasing prefix preserves Wilf equivalence for every fixed remaining pattern (i.e., $I_k\oplus\tau\sim D_k\oplus\tau$), and Krattenthaler~\cite{kratt} gave a growth-diagram proof via fillings of Ferrers shapes. For unrestricted inversion sequences, Hong and Li~\cite[Conjecture~20]{hong} raised the Wilf equivalence of $3012$ and $3201$, and Callan, Jel\'{\i}nek and Mansour~\cite[Corollary~16 and Example~18]{cjm} applied Ferrers-filling methods to establish the single-pattern equivalences $3012\sim 3210\sim 3201$ and $2201\sim 2210$ (and more generally arbitrary monotone tails under conservative restrictions). Turning to joint avoidance with $010$, \Yildirim~\cite{yildirim} enumerated eight length-four patterns on $010$-avoiding inversion sequences and listed six candidate Wilf-equivalent pairs, including $(3012,3201)$. In the complete length-four classification on $010$-avoiding inversion sequences~\cite{wang}, five of those six pairs were shown to be Wilf equivalent, while the unrestricted chain $3012\sim 3210\sim 3201$ splits into $3201\sim 3210$ and the singleton $3012$, with $A_{12}(3012)-A_{12}(3201)=3$ as the first ordinary discrepancy.
 
-Understanding why this splitting occurs and generalizing it beyond length four presents several obstacles. Because $010$ alone is not a conservative restriction in the sense of~\cite{cjm}, the unrestricted equivalence machinery breaks down. Once the high prefix is allowed to be an arbitrary finite family $\R$ of clean patterns (possibly of different lengths) and the monotone low tail has arbitrary length $k$, finite enumeration is no longer available: one must separate \emph{outer} high occurrences from \emph{nested} ones, control competing thresholds across multiple marked blocks, and analyze nonadjacent repetitions whose block-expansion weights break symmetry. Furthermore, passing from standard inversion sequences ($e_i<i$) to arbitrary positive nondecreasing position bounds ($e_i<\beta_i$) introduces flat plateaux where separation can be delayed indefinitely or triggered later by a transition through a newly available letter. On the distributional side, strong Wilf equivalence separates earlier than ordinary avoidance, and individual moments---such as the second moment---can vanish accidentally even at the first separating length.
+Understanding why this splitting occurs and generalizing it beyond length four presents several obstacles. Because $010$ alone is not a conservative restriction in the sense of~\cite{cjm}, the unrestricted equivalence machinery breaks down. Once the high prefix is allowed to be an arbitrary finite family $\R$ of clean patterns (possibly of different lengths) and the monotone low tail has arbitrary length $k$, finite enumeration is no longer available: one must separate \emph{outer} high occurrences from \emph{nested} ones, control competing thresholds across multiple marked blocks, and analyze nonadjacent repetitions whose block-expansion weights break symmetry. Furthermore, passing from standard inversion sequences ($e_i<i$) to arbitrary positive nondecreasing position bounds ($e_i<\beta_i$) introduces flat plateaux where separation can be delayed indefinitely or triggered later by a transition through a newly available letter. On the distributional side, strong Wilf equivalence can separate earlier than ordinary avoidance (while separating simultaneously when $\delta=4$ and $k\ge3$), and individual moment differences---such as the second-moment difference---can vanish accidentally even at the first separating length.
 
 In this paper, we resolve these questions in full generality without fixing pattern length. For any nonempty finite family $\R$ of clean patterns and any tail length $k\ge1$, we compare the families $P_k=\R\ominus I_k$ and $Q_k=\R\ominus D_k$ formed by attaching an increasing or decreasing tail of $k$ distinct letters strictly below $\R$. On standard $010$-avoiding inversion sequences $C_n$, we prove that $P_k$ and $Q_k$ are Wilf equivalent if and only if $k\le2$, and strongly Wilf equivalent if and only if $k=1$ (Theorem~\ref{th:class}), with explicit closed formulas for the first avoidance and first-moment discrepancies. We determine the exact first length of distributional separation $n_*=n_0+\delta$ with $\delta\in\{2,3,4\}$ (Theorem~\ref{th:first}) and derive a finite formula for the entire signed discrepancy polynomial $E_{n_*}(q)$ from prefix tables independent of $k$ (Theorem~\ref{th:expansion}). From this formula we establish strict monotonicity and divergence in $k$ of the $r$th power-sum gap for every real $r>1$ (Theorem~\ref{th:mom}) and completely characterize the second-moment failures for constant prefixes $0^h$ (Corollary~\ref{cor:constant}). We then extend the ordinary and first-moment theory to arbitrary positive nondecreasing position bounds (Theorems~\ref{th:flag} and~\ref{th:all}), obtain a finite overlap criterion for ordinary equivalence on a fixed alphabet (Corollary~\ref{cor:profile}), establish the pre-window distribution tests (Theorem~\ref{th:early}) and a complete single-prefix strong criterion on a fixed alphabet (Theorem~\ref{th:fixed}), and determine the first strong separation for every pair in the structured chain $\R\ominus D_{t-k}\ominus I_k$ for a single prefix (Theorem~\ref{th:pairs}).
 
 The paper is organized as follows. Section~\ref{sec:main} introduces the notation and states our main results on $C_n$ (Theorems~\ref{th:class}--\ref{th:mom} and Corollary~\ref{cor:chain}). Section~\ref{sec:structure} develops the tight-occurrence, marked-block refilling, and nesting tools, proves the singleton offset test~\eqref{eq:single}, derives the finite prefix formula (Theorem~\ref{th:expansion}), and deduces the moment consequences and Corollary~\ref{cor:constant}. Section~\ref{sec:local_outer} carries out the local two-block calculation and proves the outer distribution lemma. Section~\ref{sec:ordinary_all} treats avoidance and first moments under arbitrary nondecreasing bounds (Theorems~\ref{th:flag} and~\ref{th:all}), completes the proof of Theorem~\ref{th:class}, and establishes the fixed-alphabet overlap criterion (Corollary~\ref{cor:profile}). Section~\ref{sec:strong_gen} gives the pre-window distribution tests (Theorem~\ref{th:early}), the complete fixed-alphabet strong test for a single prefix (Theorem~\ref{th:fixed}), and the pairwise first strong separations within a fixed list (Theorem~\ref{th:pairs}). Section~\ref{sec:conclusion} concludes the paper.
 
 \section{Preliminaries and main results}\label{sec:main}
-A word $e=e_1\cdots e_n$ is \emph{clean} if no three positions $i<j<l$ have $e_i=e_l<e_j$. We write $C_n$ for the set of clean inversion sequences of length $n$, i.e., clean words with $0\le e_i<i$ for $1\le i\le n$, with the empty word in $C_0$. For integers $a\le b$, we write $[a,b]=\{a,a+1,\ldots,b\}$, $[a,b)=\{a,\ldots,b-1\}$, and $[d]=[1,d]$ (with real intervals explicitly indicated where used). The \emph{reduction} $\red(w)$ replaces the distinct values of $w$, in increasing order, by $0,1,\ldots$ and preserves ties. A \emph{pattern} equals its reduction. An \emph{occurrence} of a pattern is a subsequence with the prescribed reduction, counted by its set of positions.
+A word $e=e_1\cdots e_n$ is \emph{clean} if no three positions $i<j<l$ have $e_i=e_l<e_j$. We write $C_n$ for the set of clean inversion sequences of length $n$, i.e., clean words with $0\le e_i<i$ for $1\le i\le n$, with the empty word in $C_0$. For integers $a\le b$, we write $[a,b]=\{a,a+1,\ldots,b\}$ and $[a,b)=\{a,\ldots,b-1\}$, and for every integer $d\ge0$ we set $[d]=\{i\in\mathbb{Z}:1\le i\le d\}$ (so $[0]=\varnothing$, with real intervals explicitly indicated where used). The \emph{reduction} $\red(w)$ replaces the distinct values of $w$, in increasing order, by $0,1,\ldots$ and preserves ties. A \emph{pattern} equals its reduction. An \emph{occurrence} of a pattern is a subsequence with the prescribed reduction, counted by its set of positions.
 
-Let $\R$ be a finite set of nonempty patterns, possibly of different lengths. Since any unclean pattern has zero occurrences in every clean word, we discard unclean members of $\R$ and assume without loss of generality that $\R$ is a nonempty set of clean patterns. For patterns $\rho$ and $\sigma$ where $\sigma$ has $r$ distinct letters, write $\rho\ominus\sigma$ for the skew sum obtained by adding $r$ to every letter of $\rho$ and concatenating $\sigma$ on the right; extend this notation elementwise to sets. For $k\ge1$ put
+Let $\R$ be a finite set of nonempty patterns, possibly of different lengths, containing at least one clean pattern. (If every member of $\R$ were unclean, then $X_{P_k}$ and $X_{Q_k}$ would vanish identically on $C_n$ for all $n$ and $k$, giving trivial strong equivalence.) Since any unclean pattern has zero occurrences in every clean word, we discard all unclean members of $\R$ and assume henceforth that $\R$ is a nonempty finite set of clean patterns. For patterns $\rho$ and $\sigma$ where $\sigma$ has $r$ distinct letters, write $\rho\ominus\sigma$ for the skew sum obtained by adding $r$ to every letter of $\rho$ and concatenating $\sigma$ on the right; extend this notation elementwise to sets. For $k\ge1$ put
 \[
  I_k=0\,1\cdots(k-1),\qquad D_k=(k-1)\cdots1\,0,\qquad
  P_k=\R\ominus I_k,\quad Q_k=\R\ominus D_k .
@@ -84,13 +82,13 @@ Define
 \[
  \mu=\min_{\rho\in\R}s(\rho),\quad n_0=\mu+2k+1,\quad N=n_0+4.
 \]
-A \emph{seed} in $\Sg_l$ is a clean word of length $l$ with an optional initial string of $-1$'s and remaining entries $0\le w_i<i$. Write $v(w)$ for the number of occurrences of $\R$ using only nonnegative positions in $w$, and set
+A \emph{seed} in $\Sg_l$ is a clean word of length $l$ with an optional initial string of $-1$'s (called \emph{sentinels}) and remaining entries $0\le w_i<i$. Throughout the paper, whenever occurrences, witnesses, thresholds, marks, multiplicities, or overlaps are considered in a seed $w\in\Sg_l$---or in any extension, shift, or auxiliary word constructed from a seed (even when that auxiliary word does not itself satisfy the seed position bounds)---only positions carrying nonnegative entries are eligible (sentinels never participate in any occurrence or threshold). Write $v(w)$ for the number of occurrences of $\R$ in $w$ (using only positions carrying nonnegative entries), and set
 \[
  U=\#\{w\in\Sg_\mu:v(w)>0\},\qquad V=\sum_{w\in\Sg_\mu}v(w).
 \]
 These two numbers play different roles. For $\R=\{021\}$ the seeds with a hit are $(-1,0,2,1)$ and $(0,0,2,1)$, so $U=2$ and $V=3$.
 
-Here and below a high or prefix occurrence means an occurrence of a member of $\R$, without any low tail. Before each position take the maximum of the minimum letters of all prefix occurrences completed so far. This is the \emph{threshold}, taken to be $-1$ when there is no occurrence. Mark a nonnegative entry strictly below its threshold. Call a prefix occurrence \emph{outer} if it uses no mark and \emph{nested} otherwise. Define
+Here and below a \emph{high} or \emph{prefix occurrence} means an occurrence of a member of $\R$, without any low tail (and, in a seed, restricted to positions carrying nonnegative entries). Before each position take the maximum of the minimum letters of all prefix occurrences completed strictly before that position. This is the \emph{threshold}, taken to be $-1$ when no such occurrence exists. Mark a nonnegative entry strictly below its threshold. Call a prefix occurrence \emph{outer} if it uses no mark and \emph{nested} otherwise. Define
 \begin{equation}\label{eq:offset}
  \delta=\min\bigl(\{4\}\cup
  \{j\in\{2,3\}:\text{some }w\in\Sg_{\mu+j}\text{ has a nested occurrence}\}\bigr).
@@ -116,8 +114,9 @@ In particular, the first ordinary separation for $k\ge3$ is $N$.
 For $k\ge2$ the first length with $E_n\ne0$ is $n_*=n_0+\delta$. For a single prefix $\rho$ of length $m$, put $a=\min\{i:\rho_i=0\}$, $z=\#\{i:\rho_i=0\}$, and
 \[
  d_-=\max_{i<a}(\rho_i-i+1),\qquad \max\varnothing=-2
- \quad\text{in this definition}.
+ \quad\text{in this definition}
 \]
+(so when $a=1$, the bound $z\le d(\rho)-d_-$ below simply reads $z\le d(\rho)+2$).
 Use the first applicable line in the following test.
 \begin{equation}\label{eq:single}
 \delta=\begin{cases}
@@ -147,7 +146,7 @@ where $D_0$ is empty. The first member is $\R\ominus D_t$.
 There are exactly $t-1$ ordinary classes and $t$ strong classes among these families. The only ordinary merger is $k=1,2$. All unequal ordinary pairs first separate at $\mu+2t+5$. At this same length the first moment distinguishes every pair, and no earlier first moment distinguishes any pair.
 \end{corollary}
 \begin{proof}
-Adjoining $D_j$ to every prefix increases $\mu$ by $2j$ and leaves $U,V$ unchanged, as proved in Lemma~\ref{lem:tight}. Use $j=t-k$ in Theorem~\ref{th:class} and compare each family to $T_{t,1}$. With $G(1)=H(1)=0$, the resulting differences are $UG(k)$ and $VH(k)$. Pascal's identity gives $G(2)=0$ and strict increase thereafter, while $H$ increases strictly from $1$ onward.
+Adjoining $D_j$ to every prefix increases $\mu$ by $2j$ and leaves $U,V$ unchanged, as proved in Lemma~\ref{lem:tight} and the paragraph immediately following its proof. Use $j=t-k$ in Theorem~\ref{th:class} and compare each family to $T_{t,1}$. With $G(1)=H(1)=0$, the resulting differences are $UG(k)$ and $VH(k)$. Pascal's identity gives $G(2)=0$ and strict increase thereafter, while $H$ increases strictly from $1$ onward.
 \end{proof}
 For $\R=\{0\}$ and $t=3$, the list is $3210,3201,3012$. We recover $3201\sim3210$ and $A_{12}(3012)-A_{12}(3201)=3$. This corollary concerns a structured list of families. The classification of all length-four patterns requires other arguments as well.
 
@@ -230,7 +229,7 @@ Use $w\in\Sg_{\mu+2}$ containing $0$ but no $1$. Let $A,B$ be the numbers of pre
        -q^B(1-q^A)(1-q^B)(1-q^{B'})\right).
 \end{equation}
 \begin{theorem}[Finite prefix formula]\label{th:expansion}
-With the preceding notation,
+For every $k\ge2$, with the preceding notation,
 \begin{equation}\label{eq:full}
  \boxed{\displaystyle E_{n_*}(q)=\mathcal N_k(q)+
      \ind{\delta=4}\bigl(\mathcal B_k(q)+\mathcal P_k(q)\bigr).}
@@ -264,7 +263,7 @@ For $\delta=4$ and increasing convex $f$, the only other terms that vary with $k
 \]
 Both are nondecreasing. The first is strictly increasing and unbounded if $f$ is strictly increasing, since $\alpha_2=0$, $\alpha_{k+1}-\alpha_k=2\C{k+1}2-2>0$ and $G$ increases strictly. Taking $f(j)=j^r$, $r>1$, also gives divergence for $\delta<4$ because $\nabla_c f(Y)\to\infty$. This proves Theorem~\ref{th:mom}.
 
-For $\delta=4$ write $D_2=M_{N,2}(Q_k)-M_{N,2}(P_k)$. Using the same three tables in their order of definition gives the exact test
+For $\delta=4$ and $k\ge2$, write $D_2=M_{N,2}(Q_k)-M_{N,2}(P_k)$. Using the same three tables in their order of definition gives the exact test
 \begin{align}
  D_2&=2\sum_{\rm nested}c(Y-X)
        +\sum_{\rm tight}\left(b^2 W(k)-2b\sum_z\gamma_z\right)
@@ -274,7 +273,7 @@ For $\delta=4$ write $D_2=M_{N,2}(Q_k)-M_{N,2}(P_k)$. Using the same three table
 In particular the separator term $-2b\sum_z\gamma_z$ is the only possible negative contribution.
 
 \begin{corollary}[All constant prefixes of length at least four]\label{cor:constant}
-Let $\R=\{0^h\}$, $h\ge4$. Then $\delta=4$ and
+Let $\R=\{0^h\}$ with $h\ge4$, and let $k\ge2$. Then $\delta=4$ and
 \[
  E_N(q)=K_k(q)-q^2(1-q)(1-q^h),\qquad D_2=W(k)-2h .
 \]
@@ -285,12 +284,12 @@ A repeated marked letter cannot occur unmarked, and there are at most three mark
 \end{proof}
 For $k=2,h=5$ the first discrepancy occurs at $14$ and equals $-3q^2+3q^3+q^7-q^8$. The first moments are $316{,}638$ and $316{,}640$ in the order $P_k,Q_k$, whereas both second moments are $1{,}736{,}982$.
 
-For fixed $k,h$ in Corollary~\ref{cor:constant}, exactly one real moment order $r>1$ fails. Indeed the gap equals
+For fixed $k\ge2$ and $h\ge4$ in Corollary~\ref{cor:constant}, exactly one real moment order $r>1$ fails. Indeed the gap equals
 \[
- G(k)+\alpha_k(2^r-1)+(2k-1)(3^r-2^r)-
+ G(k)(1^r-0^r)+\alpha_k(2^r-1^r)+(2k-1)(3^r-2^r)-
               \bigl((h+3)^r-(h+2)^r\bigr).
 \]
-Divide the first three terms by the last positive increment. This ratio decreases strictly to zero. Each numerator increment is the integral of $r x^{r-1}$ over a unit real interval to the left of $[h+2,h+3]$, and increasing $r$ multiplies the integrands, up to a common factor, by a strictly increasing power of $x$. At $r=1$ the ratio equals $1+H(k)>1$, so by continuity it crosses $1$ at a unique $r>1$.
+Divide the first three terms by the last positive increment. This ratio decreases strictly to zero. Each numerator increment is the integral of $r x^{r-1}$ over one of the three unit real intervals $[0,1]$, $[1,2]$, $[2,3]$ strictly to the left of $[h+2,h+3]$, and increasing $r$ multiplies the integrands, up to a common factor, by a strictly increasing power of $x$. At $r=1$ the ratio equals $1+H(k)>1$, so by continuity it crosses $1$ at a unique $r>1$.
 
 \section{Local two-block counts and outer occurrence distributions}\label{sec:local_outer}
 \subsection{Local two-block counts}\label{sec:local}
@@ -343,7 +342,7 @@ Use $x\C{x-1}3=4(\C{x-1}3+\C{x-1}4)$ and $y^2=y+2\C y2$, then $\sum_{x+y=k+2}\C{
 \subsection{Proof of the outer distribution lemma}\label{sec:outer}
 
 \begin{lemma}\label{lem:outer}
-On $C_n$ the two outer occurrence counts have the same distribution for $n<N$. At $n=N$, if every prefix has length at least two, their polynomial difference is $\mathcal B_k+\mathcal P_k$.
+For every $k\ge2$, on $C_n$ the two outer occurrence counts have the same distribution for $n<N$. At $n=N$, if every prefix has length at least two, their polynomial difference is $\mathcal B_k+\mathcal P_k$.
 \end{lemma}
 \begin{proof}
 Write $Z_i$ for the number of outer occurrences whose first low letter is in block $i$. Each monotone $k$-subsequence starting there contributes the number of outer prefixes ending before that block with minimum greater than its maximum. No outer prefix can end inside a marked block. We use
@@ -585,7 +584,7 @@ The largest letter $z$ must be inserted last or penultimate in its compressed bl
 
 For $z$ last, the expansion weight is the weight of $\pi$ from Lemma~\ref{lem:local} plus $k$. Both indicators select $k-1$ permutations. The first selects those formed by moving $1$ right, with total weight loss $\C k2$. The second selects the class with first failure $i=p$, with total loss $\C k2+\C p3$. The excess is $\C p3$. This proves \eqref{eq:trans}.
 
-For $k\ge3$ at least one term is positive. If $u$ has no marks the request size is $k$. Otherwise delete its marks, pad on the left with the same number of zeros and keep $v$. There were at least $k+2$ letters below $h$ before accounting for the earlier marks, so $k+1$ unused letters are still available. The unmarked witnesses are retained. Padding with zero cannot raise a positive threshold, and the original unmarked zero positions, if any, were initial. Thus this is a minimizing transition with no marks in its stem and with $p=k$.
+For $k\ge3$ at least one term is positive. Take a minimizing transition $(u,v)$ with $h=h(u)$ and $h'=h(uv)$. If $u$ has no marks, then $p(u,S)=k$ for every choice of $S$, giving $\binom{k}{3}\ge1$. Otherwise $u$ contains at least one marked letter, which is strictly below $h$ and used in $u$; together with the $k+1$ unused letters below $h$, this forces $h\ge k+2$. Form a new stem $u'$ of the same length $|u|$ by retaining only the entries of $u$ that are at least $h$ (in order) and padding on the left with zeros, while keeping $v$ unchanged. Every retained entry of $u$ moves weakly to the right, so $u'$ obeys the nondecreasing bounds $\bar\beta$. Because $u$ ends at an unmarked letter (which must be at least $h$, as an entry strictly below $h$ cannot complete an occurrence of minimum $h$), the last letter of $u$ is retained; moreover every entry of $v$ is unmarked in $uv$ and therefore at least $h>0$. Thus every entry after the initial block of zeros in $u'v$ is a positive letter from a subsequence of the clean word $uv$, so $u'v$ is clean. Every occurrence witnessing $h$ in $u$ or $h'$ in $uv$ uses only letters at least $h$ and is preserved in $u'$ or $u'v$, whereas any occurrence in $u'$ or $u'v$ using a padded zero has minimum $0<h<h'$; hence $h(u')=h$ and $h(u'v)=h'$. Every padded zero sees threshold at most $0$, every retained entry of $u'$ is at least $h=h(u')$, and every entry of $v$ sees no higher threshold in $u'v$ than in $uv$; consequently $u'$ has no marks and every entry of $v$ remains unmarked in $u'v$. Finally, the $h-1\ge k+1$ letters $\{1,\ldots,h-1\}$ are all unused in $u'v$, and every unused letter of $[h,h')$ in $uv$ remains unused in $u'v$. Therefore $(u',v)$ is a minimizing transition with no marks in its stem and $p(u',S)=k$, contributing at least $\binom{k}{3}\ge1$ to $C_T$.
 
 \subsection{Avoidance separation at late bound growth}\label{sec:latejump}
 Suppose now $J\ge L+k+3$ is finite. At lengths $n\le J$ the uncapped words omitted above can only have a new final high letter at $J$. It affects no tail and admits every shorter word as a prefix. At $n=J+1$ a letter at least $B$ in the final position is also harmless if position $J$ is below $B$. These statements apply equally to the pointed argument. It suffices to consider $J+1\le T$, since otherwise ordinary separation has already occurred. Fix $e_J\ge B$. If the last letter is at least the threshold attained before $J$, it cannot enter a tail. Legality at the end depends only on the unmarked letters and whether it equals $e_J$, since the earlier marks are strictly lower. Such cases cancel by the capped comparison through $J-1$.
@@ -601,11 +600,19 @@ Strictness holds already for a stem of length $L$ with $p=k$ as in Theorem~\ref{
 The longest increasing length drops from $k$ to $k-1$. This is a strict advantage for the decreasing test, in addition to any nonnegative capped contribution. Together with Theorem~\ref{th:flag} this completes the proof of Theorem~\ref{th:all}.
 
 \subsection{Overlap criterion on a fixed alphabet}\label{sec:profile}
-Consider a constant bound $b$. Let $w$ be the least number of distinct levels of a member of $\R$, and $m$ the greatest prefix length. For a reduced clean word $v$, let $t(v)$ be the first position at which a high occurrence is completed. Let $t'(v)$ be the first position at which the threshold exceeds its value at $t(v)$. Use infinity when a requested event is absent. Form the table
+Consider a constant bound $b$. Let $w$ be the least number of distinct levels of a member of $\R$, and $m$ the greatest prefix length. For a reduced clean word $v=v_1\cdots v_{|v|}$, write $H_i(v):=h(v_1\cdots v_i)$ for the threshold \emph{after} prefix $v_1\cdots v_i$ ($1\le i\le |v|$). Using $\min\varnothing=\infty$, define
+\begin{align*}
+ t(v)&:=\min\{i\in[1,|v|]: H_i(v)\ge0\},\\
+ t'(v)&:=\begin{cases}
+   \min\{i\in(t(v),|v|]: H_i(v)>H_{t(v)}(v)\} & \text{if } t(v)<\infty,\\
+   \infty & \text{if } t(v)=\infty.
+ \end{cases}
+\end{align*}
+Thus $t(v)$ is the first position at which a high occurrence finishes, and $t'(v)$ is the first subsequent position at which the after-position threshold strictly exceeds $H_{t(v)}(v)$. Form the table
 \[
  \mathcal V=\{v: |v|\le 2m,\quad t(v)<t'(v)=|v|\}.
 \]
-Only reduced clean words are included, each once. Write $c(v)$ for the number of levels of $v$, and let $h_0(v),h_1(v)$ be the two thresholds at $t(v)$ and $t'(v)$. Define
+Only reduced clean words are included, each once. For $v\in\mathcal V$, write $c(v)$ for the number of levels of $v$, and set $h_0(v):=H_{t(v)}(v)$ and $h_1(v):=H_{t'(v)}(v)$ (the after-position thresholds at $t(v)$ and $t'(v)$). Define
 \[
  d_*=\min_{v\in\mathcal V}c(v),\qquad
  \tau(d)=\min\{|v|:v\in\mathcal V,\ c(v)\le d\}.
@@ -777,18 +784,18 @@ We finish by taking the coefficient of $q$. In a nonzero row of $\mathcal D_1$ a
 \end{proof}
 
 \subsection{Pairwise strong separation in a fixed chain}\label{sec:pairs}
-The first-moment test in Corollary~\ref{cor:chain} works for an entire prefix family. For a single prefix we can also determine the first strong separation for \emph{every pair}. Remove its last letter and reduce as long as that last letter is the unique minimum. Write $\rho=\sigma\ominus D_r$ for the result, allowing $\sigma$ empty. Use $s(\varnothing)=-1$ only in this subsection. Put $m=t+r$ and
+Throughout this subsection we return to the standard inversion-sequence bounds $\beta_i=i$, so all distributions and moments are taken over $C_n$. The first-moment test in Corollary~\ref{cor:chain} works for an entire prefix family. For a single prefix we can also determine the first strong separation for \emph{every pair}. Remove its last letter and reduce as long as that last letter is the unique minimum. Write $\rho=\sigma\ominus D_r$ for the result, allowing $\sigma$ empty. Use $s(\varnothing)=-1$ only in this subsection. Put $M=t+r$ and
 \[
- Z_k=\sigma\ominus D_{m-k}\ominus I_k,\qquad
- n_0=s(\sigma)+2m+1,\qquad 1\le k\le t.
+ Z_k=\sigma\ominus D_{M-k}\ominus I_k,\qquad
+ n_0=s(\sigma)+2M+1,\qquad 1\le k\le t.
 \]
 The subscript in $Z_k$ specifies the increasing part. Define $b(w)$ using the core $\sigma$ at its shortest seed length. For an empty core use a single weight $b=1$.
 
-\begin{theorem}[Pairwise strong separation]\label{th:pairs}
-For $1\le a<b\le t$ the first strong separation of $Z_a,Z_b$ is as follows.
+\begin{theorem}[Pairwise strong separation on $C_n$]\label{th:pairs}
+On $C_n$, for $1\le a<b\le t$ the first strong separation of $Z_a,Z_b$ is as follows.
 \begin{enumerate}
-\item For $a=1,b=m$ (which forces $r=0$, so $\sigma=\rho$ is nonempty), use Theorem~\ref{th:first} on the core.
-\item For $a\ge2$ and $a+b=m$, the length is $n_0+3$. At that length
+\item For $a=1,b=M$ (which forces $r=0$, so $\sigma=\rho$ is nonempty), use Theorem~\ref{th:first} on the core.
+\item For $a\ge2$ and $a+b=M$, the length is $n_0+3$. At that length
 \begin{equation}\label{eq:pairgap}
  M_{n_0+3,2}(Z_a)-M_{n_0+3,2}(Z_b)=2(b-a)\,\Lambda(\sigma)>0.
 \end{equation}
@@ -796,7 +803,7 @@ For $1\le a<b\le t$ the first strong separation of $Z_a,Z_b$ is as follows.
 \end{enumerate}
 \end{theorem}
 
-We specify the positive integer $\Lambda$. For a nonempty core write $s=s(\sigma)$. In a seed $w$ let $w^+$ add one to all nonnegative entries and leave sentinels fixed. For a word $u$ count occurrences of $\sigma$ on its nonnegative positions, writing $v(u)$ for the count, $e(u)$ for the count ending at its last position, and $v_a(u)$ for the count of minimum $a$. Define
+We specify the positive integer $\Lambda$. For a nonempty core write $s=s(\sigma)$. In a seed $w$ let $w^+$ add one to all nonnegative entries and leave sentinels fixed. For a word $u$ count occurrences of $\sigma$ using only positions carrying nonnegative entries, writing $v(u)$ for the count, $e(u)$ for the count ending at its last position, and $v_a(u)$ for the count of minimum $a$. Define
 \begin{align}
  W_0&=\sum_{w\in\Sg_s}v(w)
    \sum_{\substack{0\le x\le s+2\\w^+0x\ {\rm clean}}}
@@ -808,14 +815,14 @@ We specify the positive integer $\Lambda$. For a nonempty core write $s=s(\sigma
 We set $\Lambda(\varnothing)=3$. For $W_0>0$ take a tight seed and repeat its last letter after the inserted zero. The old final position was used by every tight occurrence, so replacing it by this new position works. For example $\Lambda(00)=5$, $\Lambda(01)=17$ and $\Lambda(021)=62$.
 
 \begin{proof}
-Let $j=m-k$. At length $n_0+2$ the difference relative to the all-decreasing tail, in the order $F_{Z_1}-F_{Z_k}$, is zero for $k=1$ or $j=0$. Otherwise it is
-\begin{equation}\label{eq:pairfirst}
+Let $j=M-k$. At length $n_0+2$ the difference relative to the all-decreasing tail, in the order $F_{Z_1}-F_{Z_k}$, is zero for $k=1$ or $j=0$. Otherwise it is
+\[
  \sum_w q^{b(w)}(1-q^{j b(w)})(1-q^{k b(w)}).
-\end{equation}
-In fact the tight high witness consists of a lifted core and $j$ descending letters. One more minimum can replace the end of the high part in $j$ ways per core occurrence, by omitting one descending letter. There are no further readings. A copy of a nonempty core ending at the first of these descending letters would end with a unique minimum. For the empty core the same count is immediate. Apply \eqref{eq:full} with $\delta=2$. The second-moment gap is $2jk\sum b(w)^2$. Since $k(m-k)$ agrees at two distinct interior indices precisely when they sum to $m$, only the claimed symmetric case remains.
+\]
+In fact the tight high witness consists of a lifted core and $j$ descending letters. One more minimum can replace the end of the high part in $j$ ways per core occurrence, by omitting one descending letter. There are no further readings. A copy of a nonempty core ending at the first of these descending letters would end with a unique minimum. For the empty core the same count is immediate. Apply \eqref{eq:full} with $\delta=2$. The second-moment gap is $2jk\sum b(w)^2$. Since $k(M-k)$ agrees at two distinct interior indices precisely when they sum to $M$, only the claimed symmetric case remains.
 
 \paragraph{Reduction to crossing pairs.}
-Let $j,k\ge2$, $m=j+k$, and $s=s(\sigma)$, including $s=-1$ for an empty core. Put $g=s+m+2$, $l=g+j$ and $n=l+k+2=n_0+3$. Call a copy of $\sigma\ominus D_j$ a high copy. Use ordered pairs of full occurrences to compute the second moment. Pairs with two outer high copies cancel by Lemma~\ref{lem:outer}. A nested high copy able to support the final $k$ letters must use its mark at its last position $a$, with value $z\ge k+1$. Indeed the earliest possible mark of this size is $l+1$, when it can only be $k+1$. If followed by one more high letter it would have to decrease, since $j\ge2$. Thus $a=l+1$ or $l+2$. If $z=k+1$, no preceding positive letter is below $z$, since all letters $1,\ldots,k$ are required later. A preceding copy of $z$ itself is possible just at $l+1$ when $a=l+2$. If $z=k+2$, a witnessing high copy of minimum at least $k+3$ is tight at $l+1$. In particular it occupies both positions $l,l+1$ and their values exceed $z$. No larger $z$ is possible.
+Let $j,k\ge2$, $M=j+k$, and $s=s(\sigma)$, including $s=-1$ for an empty core. Put $g=s+M+2$, $l=g+j$ and $n=l+k+2=n_0+3$. Call a copy of $\sigma\ominus D_j$ a high copy. Use ordered pairs of full occurrences to compute the second moment. Pairs with two outer high copies cancel by Lemma~\ref{lem:outer}. A nested high copy able to support the final $k$ letters must use its mark at its last position $a$, with value $z\ge k+1$. Indeed the earliest possible mark of this size is $l+1$, when it can only be $k+1$. If followed by one more high letter it would have to decrease, since $j\ge2$. Thus $a=l+1$ or $l+2$. If $z=k+1$, no preceding positive letter is below $z$, since all letters $1,\ldots,k$ are required later. A preceding copy of $z$ itself is possible just at $l+1$ when $a=l+2$. If $z=k+2$, a witnessing high copy of minimum at least $k+3$ is tight at $l+1$. In particular it occupies both positions $l,l+1$ and their values exceed $z$. No larger $z$ is possible.
 
 Pairs having both tails after both high copies cancel. If the later high copy ends at $l+2$, the last $k$ letters must be sorted and reversal suffices. If it ends at $l+1$ the mark is $k+1$. Its low tail uses $[k]$ and there is at most one additional position. All earlier high minima are at most $k+2$ by the bounds. An extra letter at least $k+2$ is irrelevant and we reverse the low readings by the full-support rule. Otherwise reverse the whole final $k+1$ positions. These operations preserve the two selected high copies and their status. If a nested copy ends first, its tail cannot start before or at the end of the other copy, since that end would have to be below $k+1$.
 
@@ -833,7 +840,7 @@ We give the details to exhibit the terms that survive interchange. First suppose
  C=\sum_w b(w)^2\#\{x\in[0,s]:wx\text{ clean}\},\qquad
  U'=\sum_w b(w)\sum_{\substack{0\le x\le s\\wx\ {\rm clean}}} e(wx).
 \]
-An auxiliary count $D'$ is independent of $j,k$ at fixed $m$. It sums over clean stems of length $g+1$ with a distinguished core ending there and a choice of $m+1$ unused positive letters below its minimum. Weight each by the number of core copies above the largest chosen letter. Finally put
+An auxiliary count $D'$ is independent of $j,k$ at fixed $M$. It sums over clean stems of length $g+1$ with a distinguished core ending there and a choice of $M+1$ unused positive letters below its minimum. Weight each by the number of core copies above the largest chosen letter. Finally put
 \[
  Z(u)=2u(2u-1)+u\C u2+u-1.
 \]
@@ -847,39 +854,39 @@ The three contributions to $D(j,k)$ are
  D_C={}&jk\left((k+1)(C+(2j+2)S)+\C{k+1}2 S\right)+jZ(k)S.\label{eq:C}
 \end{align}
 
-To verify these counts, in B and C the earlier core ends at $g$, with minimum $m+2$. It is followed by the descending $j$ levels $m+1,\ldots,k+2$. The mark is $z=k+1$. In B the extra position is between these $j$ levels and $z$. It may repeat $z$ (giving $2k$ earlier tail readings), repeat any of the $j$ levels, or have a higher value ($c+j$ choices, where $c$ is the seed count used in $C$). Every other case gives $k$ earlier readings. The later high copy has $j$ readings per core occurrence by omission. For an extra copy of level number $i$ in the descending list it has a further $\C{i-1}{j-2}$ readings. These sum to $j$. A higher value cannot be used in this shorter descending part, since no core in the tight stem lies wholly above it. This gives \eqref{eq:B}.
+To verify these counts, in B and C the earlier core ends at $g$, with minimum $M+2$. It is followed by the descending $j$ levels $M+1,\ldots,k+2$. The mark is $z=k+1$. In B the extra position is between these $j$ levels and $z$. It may repeat $z$ (giving $2k$ earlier tail readings), repeat any of the $j$ levels, or have a higher value ($c+j$ choices, where $c$ is the seed count used in $C$). Every other case gives $k$ earlier readings. The later high copy has $j$ readings per core occurrence by omission. For an extra copy of level number $i$ in the descending list it has a further $\C{i-1}{j-2}$ readings. These sum to $j$. A higher value cannot be used in this shorter descending part, since no core in the tight stem lies wholly above it. This gives \eqref{eq:B}.
 
 In C the mark immediately follows the $j$ levels. There are $j$ readings per core for the later high copy. The additional position after $z$ may have value at least $z$ after $i$ of the final $k$ low letters, with $c+2j+2+i$ choices, $0\le i\le k$. The earlier tail uses $z$ and $k-1$ of these low letters. Otherwise the additional position repeats one of the low letters, giving $Z(k)$ joint readings. This proves \eqref{eq:C}.
 
-In A there are $k$ earlier tail choices, taking $z$ and $k-1$ of the final $k$ letters. If the earlier core ends at $g+1$, the chosen $m+1$ letters are read in descending order. A second core above all of them gives $j$ readings, hence $jkD'$. To give any other reading it must have a minimum strictly between the top two chosen letters and can use at most the first chosen letter. Indeed a later ending leaves fewer than $j-1$ positions before $z$, and the top letter alone cannot be a new unique minimum. The only possible gap is at $m+1$ with top letter $m+2$, by the upper bound $m+3$ for the earlier core minimum. Delete the initial $m+1$ zeros and lower positive letters by $m+1$. This gives exactly $Z_0$ in \eqref{eq:W0}, including copies ending at the top letter.
+In A there are $k$ earlier tail choices, taking $z$ and $k-1$ of the final $k$ letters. If the earlier core ends at $g+1$, the chosen $M+1$ letters are read in descending order. A second core above all of them gives $j$ readings, hence $jkD'$. To give any other reading it must have a minimum strictly between the top two chosen letters and can use at most the first chosen letter. Indeed a later ending leaves fewer than $j-1$ positions before $z$, and the top letter alone cannot be a new unique minimum. The only possible gap is at $M+1$ with top letter $M+2$, by the upper bound $M+3$ for the earlier core minimum. Delete the initial $M+1$ zeros and lower positive letters by $M+1$. This gives exactly $Z_0$ in \eqref{eq:W0}, including copies ending at the top letter.
 
 Otherwise the earlier core ends at $g$. Insert one extra letter after $i$ of the $j$ descending levels, $0\le i<j$. If the second core is also in the tight stem, a higher insertion has $c+i$ choices and gives $j$ shorter descending readings. A low insertion repeats a level. The total joint count is $Z(j)$ minus the cases where the distinguished full reading omits the last position. Those are the $j$ choices of a final duplicate, giving $j(j+1)$ shorter readings in sum. If the second core ends at $g+1$, the extra letter is high, giving $jU'$ before the factor $k$. If it ends at $g+2$ the first new position must be the top descending level. The next position either repeats that level (two choices of its distinguished copy) or is higher. These are exactly $W_0$ in \eqref{eq:W0}. Ending with a new unique minimum is excluded throughout. This completes \eqref{eq:A}.
 
 Adding \eqref{eq:A}--\eqref{eq:C}, the terms other than $k(W_0+Z_0)$ are
 \begin{multline*}
- jk\left(D'+U'+(m+2)C+
+ jk\left(D'+U'+(M+2)C+
  \left(\C{j+1}2+\C{k+1}2+2+2(j+1)(k+1)\right)S\right)\\
  +(kZ(j)+jZ(k))S .
 \end{multline*}
 These are symmetric. Thus $D(j,k)-D(k,j)=(k-j)\Lambda(\sigma)$.
 
 \paragraph{Empty core.}
-Here $g=m+1$. The same bookkeeping uses $S=1,C=U'=0$. In the tight case the stem is $0^g$. For A with the first descending letter at $g+1$, take the insertions $1\le i<j$ above. The omitted $i=0$ duplicate is counted instead when the first letter is delayed and has value $g$. Its initial gap also permits one more zero, giving $j$ shorter readings. A high insertion can now be used as the first of the $j-1$ shorter letters. At $i=1$ this contributes $j-1$ and at $i=2$ it contributes two. For $j=2$ the latter two come from B instead, before the common factor $k$.
+Here $g=M+1$. The same bookkeeping uses $S=1,C=U'=0$. In the tight case the stem is $0^g$. For A with the first descending letter at $g+1$, take the insertions $1\le i<j$ above. The omitted $i=0$ duplicate is counted instead when the first letter is delayed and has value $g$. Its initial gap also permits one more zero, giving $j$ shorter readings. A high insertion can now be used as the first of the $j-1$ shorter letters. At $i=1$ this contributes $j-1$ and at $i=2$ it contributes two. For $j=2$ the latter two come from B instead, before the common factor $k$.
 
 If the first letter is delayed and has value $g+1$, the $g$ descending letters omit one rank $h$ from $[g+1]$ with $h\le g$. The preceding $g+1$ positions are zeros followed by $0$ through $g+1-h$ copies of $h$. Each option gives $j$ readings omitting all preceding letters. For $h=g$ there are $j-1$ further readings, and for $h=g-1$ there are $1+2=3$ further readings. Smaller $h$ cannot be used. Thus, besides symmetric terms, the total extra is $k((j-1)+2+(j-1)+3)=k(2j+3)$. Subtraction gives $3(k-j)$ as asserted. This proves~\eqref{eq:pairgap} and the theorem.
 \end{proof}
 
 \section{Conclusion}\label{sec:conclusion}
-We have characterized ordinary and strong Wilf equivalence between increasing and decreasing low tails of arbitrary length $k$ below any finite family of clean high prefixes on $010$-avoiding inversion sequences, obtaining exact first separating lengths, a $k$-independent finite formula for the full discrepancy polynomial, and real power-sum monotonicity with an exact criterion for second-moment failures. We further extended the avoidance and first-moment criteria to arbitrary positive nondecreasing position bounds, derived finite overlap and single-prefix strong criteria on fixed alphabets, and determined all pairwise first strong separations in the structured chain $\R\ominus D_{t-k}\ominus I_k$.
+We have characterized ordinary and strong Wilf equivalence between increasing and decreasing low tails of arbitrary length $k$ below any finite family of clean high prefixes on $010$-avoiding inversion sequences, obtaining exact first separating lengths, a $k$-independent finite formula for the full discrepancy polynomial, and real power-sum monotonicity with an exact criterion for second-moment failures. We further extended the avoidance and first-moment criteria to arbitrary positive nondecreasing position bounds, derived finite overlap and single-prefix strong criteria on fixed alphabets, and determined all pairwise first strong separations in the structured chain $\R\ominus D_{t-k}\ominus I_k$ for a single high prefix.
 
 \section*{Data and code availability}
-The accompanying Lean~4.36.0 formalization of core structural lemmas, Rust and Python finite-verification programs, verification logs, and datasets are archived on Zenodo at
+Release v1.1.0 includes the Lean~4.36.0 formalization of core structural lemmas, Rust and Python verification programs, logs, and datasets. The Zenodo concept DOI for all releases is
 \begin{center}
-\small\doi{10.5281/zenodo.25673371},
+\small\doi{10.5281/zenodo.25673371}.
 \end{center}
-with SHA-256 manifest verification via \texttt{verify.py}, and in the public source repository
+Run \texttt{verify.py} to check the SHA-256 manifest. The source repository is
 \begin{center}
-\small\url{https://github.com/Jin-cpu/wilf-general-monotone-tails-lean4}.
+\small\url{https://github.com/Jin-cpu/wilf-general-monotone-tails-lean4/tree/v1.1.0}.
 \end{center}
 The separate length-four classification~\cite{wang} is archived independently on Zenodo (\href{https://doi.org/10.5281/zenodo.25649643}{Concept DOI~10.5281/zenodo.25649643}).
 
@@ -921,7 +928,8 @@ Length-four pattern avoidance in inversion sequences.
 \bibitem{kratt}
 C.~Krattenthaler.
 Growth diagrams, and increasing and decreasing chains in fillings of Ferrers shapes.
-\emph{Adv. Appl. Math.} \textbf{37} (2006), 404--431.
+\emph{Adv. in Appl. Math.} \textbf{37} (3) (2006), 404--431.
+\doi{10.1016/j.aam.2005.12.006}.
 
 \bibitem{mansour}
 T.~Mansour and M.~Shattuck.

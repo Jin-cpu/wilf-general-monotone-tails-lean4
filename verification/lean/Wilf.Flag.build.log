@@ -7,4 +7,4 @@ info: Wilf/Fill.lean:216:0: 'Wilf.wilf2301' depends on axioms: [propext, Classic
 info: Wilf/Fill.lean:217:0: 'Wilf.wilf3201' depends on axioms: [propext, Classical.choice, Quot.sound]
 ✔ [12/13] Built Wilf.Flag (2.1s)
 Build completed successfully (13 jobs).
-[safe_lean] status=OK exit=0 elapsed=2.35s PeakJobMemoryUsed=477.82MB PeakProcessMemoryUsed=459.80MB limit=4096MB
+[safe_lean] status=OK exit=0 elapsed=2.35s PeakJobMemoryUsed=477.82MB PeakProcessMemoryUsed=459.80MB limit=4096MB

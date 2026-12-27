@@ -1,15 +1,35 @@
-pdf 29 pages, internal links 107 links ['https://doi.org/10.37236/11603', 'https://doi.org/10.5281/zenodo.25649644', 'mailto:220261020419@ncepu.edu.cn']
-source 59 labels 101 references
-lean source b7c3e466e9e6e385cab0f4fff12b9edd4d6fa168020d2fbc0d2bd0710a17fdc8 builds 10 replays 9 axioms 28
-tables 12 matched twice
-offset counts {2: 23, 3: 24, 4: 34}
-README relative links and clean directory PASS
-expansion.py 021 3 14
-expansion.py 00000 2 14
-expansion.py 021,101 3 14
-pairs.py 00 5 2 3 16
-early.py 000 2 3,3,3,5,5,5,5,5,5,5 10
-alphabet.py 021 2 6 8
-alphabet.py 021 2 7 7
-profile.py 021 3 10 [11, 32]
+Wilf-General v1.1.0 | 2026-12-27
+paper/manuscript.tex SHA-256 aeeac0da0a7852e668f30e96886d3701231d23de52d46963c2141921bae5cee2
+paper/manuscript.pdf SHA-256 441c018471ba45df9a18199b5a8fefaf3b486a318ca75b273138f015e2e9699f
+Tectonic 0.17.0: 0 errors, 0 warnings; two identical builds with SOURCE_DATE_EPOCH=1798329600
+PDF: 32 pages, 134 internal links (all resolved), 16 external links, 14 distinct URIs
+External link count and URI:
+1  https://doi.org/10.1016/j.aam.2004.11.006
+1  https://doi.org/10.1016/j.aam.2005.12.006
+1  https://doi.org/10.1515/puma-2015-0016
+1  https://doi.org/10.15672/hujms.1785478
+1  https://doi.org/10.23638/DMTCS-21-2-6
+1  https://doi.org/10.23638/dmtcs-22-1-23
+1  https://doi.org/10.37236/10948
+1  https://doi.org/10.37236/11603
+1  https://doi.org/10.37236/13750
+1  https://doi.org/10.46298/dmtcs.1323
+3  https://doi.org/10.5281/zenodo.25649643
+1  https://doi.org/10.5281/zenodo.25673371
+1  https://github.com/Jin-cpu/wilf-general-monotone-tails-lean4/tree/v1.1.0
+1  mailto:220261020419@ncepu.edu.cn
+Source: 64 labels, 117 references (ref/eqref), 0 duplicate labels, 0 undefined references
+Bibliography: 11 items, 17 citations, 0 missing or uncited items
+README and FORMAL relative links: PASS
+Lean source SHA-256 b7c3e466e9e6e385cab0f4fff12b9edd4d6fa168020d2fbc0d2bd0710a17fdc8: 10 builds, 9 kernel replays, 28 axiom reports
+All 12 dataset hashes match data/run.tsv and verification/recompute.tsv.
+Standard offsets: {2: 23, 3: 24, 4: 34}
+src/expansion.py 021 3: strong_length = 14
+src/expansion.py 00000 2: strong_length = 14
+src/expansion.py 021,101 3: strong_length = 14
+src/pairs.py 00 5 2 3: strong = 16
+src/early.py 000 2 3,3,3,5,5,5,5,5,5,5: n = 10
+src/alphabet.py 021 2 6: first = 8
+src/alphabet.py 021 2 7: first = 7
+src/profile.py 021 3 10: ordinary = [11, 32]
 PASS

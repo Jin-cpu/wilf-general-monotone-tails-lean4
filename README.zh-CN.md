@@ -1,7 +1,7 @@
 # 逆序列中的高位前缀与单调低尾
 
 王京（Jing Wang） · 华北电力大学 · 220261020419@ncepu.edu.cn  
-2026 年 12 月 26 日阶段封版，独立续篇
+独立续篇 · [v1.1.0](https://github.com/Jin-cpu/wilf-general-monotone-tails-lean4/releases/tag/v1.1.0) · 2026 年 12 月 27 日
 
 [英文稿 PDF](paper/manuscript.pdf) · [可编辑 LaTeX](paper/manuscript.tex) · [复验手册](README.md) · [数据目录](data/) · [Lean 源码](lean/Wilf.lean)
 
@@ -62,7 +62,7 @@ n_0=\mu+2k+1,\qquad N=n_0+4.
 - **一般数学证明** 在英文稿中，涵盖主定理、一般上界下的普通与一阶矩判据、恒定上界及所列强分离结论。结论没有枚举长度上限。
 - **Lean 4.36.0** 在无构建缓存的目录复编 10 个目标，9 个含证明的模块逐个通过内核回放。28 条公理报告包括根模块指定的 23 条和复用模块的 5 条。仅涉及 propext、Classical.choice、Quot.sound。完整范围见 [Lean 说明](verification/FORMAL.md)。组合计数到有限表的识别和实数幂部分仍为纸面证明。
 - **有限实验** 由两种 Rust 遍历与 Python 公式程序核对。包括 81 组标准宿主、48 组成对比较、373 组上界前两层，以及 125 组恒定上界的 534 项支撑大小系数。其他组和列含义见 [复验手册](README.md)。各组可能重叠，不应相加作为独立样本量。
-- **完整性** 在解压目录运行以下命令。后两项需要 Rust 编译器及已安装的 Lean 工具链。整套复验按子任务分别限制，Windows 下每项上限 4096 MiB、360 秒。
+- **完整性** 在解压目录运行以下命令。Git 检出时统一使用 LF 换行，以便逐字节核对 SHA-256。第二项用 Rust 编译器在系统临时目录中构建程序。第三项需要已安装的 Lean 工具链和可写的项目目录。整套复验按子任务分别限制，Windows 下每项上限 4096 MiB、360 秒。
 
 ~~~text
 python -B verify.py
@@ -70,4 +70,4 @@ python -B reproduce.py
 python -B lean/check.py --replay
 ~~~
 
-第一篇的 [GitHub 仓库](https://github.com/Jin-cpu/wilf-010-inversion-sequences-lean4) 和 [Zenodo 归档](https://doi.org/10.5281/zenodo.25649643) 保持独立。本文配套的公开仓库为 [GitHub](https://github.com/Jin-cpu/wilf-general-monotone-tails-lean4)，Zenodo 概念 DOI 为 [10.5281/zenodo.25673371](https://doi.org/10.5281/zenodo.25673371)。
+第一篇的 [GitHub 仓库](https://github.com/Jin-cpu/wilf-010-inversion-sequences-lean4) 和 [Zenodo 归档](https://doi.org/10.5281/zenodo.25649643) 保持独立。本文配套的 [GitHub 仓库](https://github.com/Jin-cpu/wilf-general-monotone-tails-lean4) 各版本共用 Zenodo 概念 DOI [10.5281/zenodo.25673371](https://doi.org/10.5281/zenodo.25673371)。引用信息见 [CITATION.cff](CITATION.cff)，MIT 许可条款见 [LICENSE](LICENSE)。

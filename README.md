@@ -1,7 +1,7 @@
 # Monotone low tails in 010-avoiding inversion sequences
 
 Jing Wang · North China Electric Power University · 220261020419@ncepu.edu.cn  
-Research manuscript and reproducibility snapshot · 26 December 2026
+Research manuscript and reproducibility snapshot · [v1.1.0](https://github.com/Jin-cpu/wilf-general-monotone-tails-lean4/releases/tag/v1.1.0) · 27 December 2026
 
 [Manuscript](paper/manuscript.pdf) · [Editable source](paper/manuscript.tex) · [中文导读](README.zh-CN.md) · [Formal verification boundary](verification/FORMAL.md)
 
@@ -11,11 +11,13 @@ The paper studies a nonempty family of clean high subsequences with a common low
 
 Theorems 12–13 give the avoidance and first-moment tests for positive nondecreasing bounds. Corollary 16 gives the finite overlap table for ordinary equivalence on a fixed alphabet. Theorem 17 tests the first two possible distributional differences for arbitrary such bounds. Theorem 18 gives a complete strong test on a fixed alphabet for one prefix. Theorem 19 deals with pairs in the structured list of Corollary 4. The paper does not give a full strong criterion for arbitrary nondecreasing bounds and prefix families.
 
-The accompanying Lean proofs cover the two-letter positive theorem and specified algebraic steps. The paper gives the other proofs. Numerical comparisons test finite instances. This archive is publicly available at [GitHub](https://github.com/Jin-cpu/wilf-general-monotone-tails-lean4) and [Zenodo (`10.5281/zenodo.25673371`)](https://doi.org/10.5281/zenodo.25673371), and is separate from the [earlier archived length-four classification](https://doi.org/10.5281/zenodo.25649643). That DOI refers only to the earlier software and data.
+The accompanying Lean proofs cover the two-letter positive theorem and specified algebraic steps. The paper gives the other proofs. Numerical comparisons test finite instances.
+
+For citation details, see [CITATION.cff](CITATION.cff). The [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25673371) (`10.5281/zenodo.25673371`) covers all releases of this [repository](https://github.com/Jin-cpu/wilf-general-monotone-tails-lean4). The [earlier length-four classification](https://doi.org/10.5281/zenodo.25649643) has its own archive. See [LICENSE](LICENSE) for the MIT license.
 
 ## Reproduce from a clean extraction
 
-Use a writable directory and run the commands from the folder containing this file. Verify the snapshot before editing. Python 3.10+ uses only its standard library. The enumerators need rustc with Rust 2021 edition support. The proof project needs Lean 4.36.0, Lake and leanchecker on PATH, normally supplied by the pinned Lean toolchain. Install dependencies before running offline.
+Run the commands from the folder containing this file. Verify the snapshot before editing. Git checks out text files with LF line endings for byte-exact verification. The numerical checks build in the system temporary directory. Lean needs a writable project directory for build products and logs. Python 3.10+ uses only its standard library. The enumerators need rustc with Rust 2021 edition support. The proof project needs Lean 4.36.0, Lake and leanchecker on PATH, normally supplied by the pinned Lean toolchain. Install dependencies before running offline.
 
 ~~~text
 python -B verify.py
@@ -34,7 +36,7 @@ python -B lean/check.py --plan
 
 Each Windows build, replay and numerical suite uses a separate Job Object with 4096 MiB and 360 seconds for its process tree. These are per-task limits. A full run takes longer than one task. The portable numerical driver sets a 360-second subprocess timeout on other systems. The Windows memory cap does not apply there. The shell transcript and [recorded timings](verification/recompute.tsv) give the environment and observed usage. Lean logs from a rerun are written separately from the archived ones.
 
-The LaTeX source is a single file. Run Tectonic on paper/manuscript.tex, or use a conventional LaTeX installation with Latin Modern, AMS packages, booktabs, geometry and hyperref. No other project file is needed by the source. A first Tectonic run may require its standard package bundle. The supplied PDF was built with Tectonic using an installed bundle. Rendering the paper is independent of the computational tests.
+The LaTeX source is a single file. Run Tectonic on paper/manuscript.tex, or use a conventional LaTeX installation with Latin Modern, AMS packages, booktabs, geometry and hyperref. No other project file is needed by the source. A first Tectonic run may require its standard package bundle. The supplied PDF was built with Tectonic 0.17.0 and `SOURCE_DATE_EPOCH=1798329600` (27 December 2026, 00:00 UTC) to fix the PDF timestamp. Rendering the paper is independent of the computational tests.
 
 ## Interpret the data
 

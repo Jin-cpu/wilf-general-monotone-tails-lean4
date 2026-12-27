@@ -30,4 +30,4 @@ info: Wilf.lean:28:0: 'Wilf.Moments.constant_square_iff' depends on axioms: [pro
 info: Wilf.lean:29:0: 'Wilf.Moments.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Wilf.lean:30:0: 'Wilf.Moments.constant_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
 Build completed successfully (22 jobs).
-[safe_lean] status=OK exit=0 elapsed=2.28s PeakJobMemoryUsed=462.90MB PeakProcessMemoryUsed=443.03MB limit=4096MB
+[safe_lean] status=OK exit=0 elapsed=2.28s PeakJobMemoryUsed=462.90MB PeakProcessMemoryUsed=443.03MB limit=4096MB

@@ -3,4 +3,4 @@ info: Wilf/Reflect.lean:251:0: 'Wilf.wilf1101' depends on axioms: [propext, Clas
 info: Wilf/Reflect.lean:252:0: 'Wilf.wilf2012' depends on axioms: [propext, Classical.choice, Quot.sound]
 ✔ [6/7] Built Wilf.Tail (2.4s)
 Build completed successfully (7 jobs).
-[safe_lean] status=OK exit=0 elapsed=2.64s PeakJobMemoryUsed=476.21MB PeakProcessMemoryUsed=458.91MB limit=4096MB
+[safe_lean] status=OK exit=0 elapsed=2.64s PeakJobMemoryUsed=476.21MB PeakProcessMemoryUsed=458.91MB limit=4096MB

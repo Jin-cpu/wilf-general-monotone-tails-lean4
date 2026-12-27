@@ -66,7 +66,7 @@ def main():
         print(f'PASS {name:17s} {sec:>7s}s {peak:>8s} MiB rows={rows}',flush=True)
     print(sys.version.splitlines()[0],flush=True)
     print(subprocess.check_output(['rustc','--version'],text=True,timeout=20).strip(),flush=True)
-    with tempfile.TemporaryDirectory(prefix='wilf-',dir=ROOT) as temp:
+    with tempfile.TemporaryDirectory(prefix='wilf-') as temp:
         progs={}
         for typ,name in [('D','direct'),('S','support')]:
             if not any(typ in t[2:] and (not todo or Path(t[0]).stem in todo) for t in TESTS):continue
