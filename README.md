@@ -11,7 +11,7 @@ The paper studies a nonempty family of clean high subsequences with a common low
 
 Theorems 12–13 give the avoidance and first-moment tests for positive nondecreasing bounds. Corollary 16 gives the finite overlap table for ordinary equivalence on a fixed alphabet. Theorem 17 tests the first two possible distributional differences for arbitrary such bounds. Theorem 18 gives a complete strong test on a fixed alphabet for one prefix. Theorem 19 deals with pairs in the structured list of Corollary 4. The paper does not give a full strong criterion for arbitrary nondecreasing bounds and prefix families.
 
-The accompanying Lean proofs cover the two-letter positive theorem and specified algebraic steps. The paper gives the other proofs. Numerical comparisons test finite instances. This snapshot is separate from the [earlier archived length-four classification](https://doi.org/10.5281/zenodo.25649644). That DOI refers only to the earlier software and data.
+The accompanying Lean proofs cover the two-letter positive theorem and specified algebraic steps. The paper gives the other proofs. Numerical comparisons test finite instances. This archive is publicly available at [GitHub](https://github.com/Jin-cpu/wilf-general-monotone-tails-lean4) and [Zenodo (`10.5281/zenodo.25673371`)](https://doi.org/10.5281/zenodo.25673371), and is separate from the [earlier archived length-four classification](https://doi.org/10.5281/zenodo.25649643). That DOI refers only to the earlier software and data.
 
 ## Reproduce from a clean extraction
 

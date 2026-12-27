@@ -70,4 +70,4 @@ python -B reproduce.py
 python -B lean/check.py --replay
 ~~~
 
-第一篇的 [GitHub 发行版](https://github.com/Jin-cpu/wilf-010-inversion-sequences-lean4/releases/tag/v1.0.0) 和 [Zenodo 固定版本](https://doi.org/10.5281/zenodo.25649644) 保持独立。本次交付为本地研究稿，未上传或投稿。
+第一篇的 [GitHub 仓库](https://github.com/Jin-cpu/wilf-010-inversion-sequences-lean4) 和 [Zenodo 归档](https://doi.org/10.5281/zenodo.25649643) 保持独立。本文配套的公开仓库为 [GitHub](https://github.com/Jin-cpu/wilf-general-monotone-tails-lean4)，Zenodo 概念 DOI 为 [10.5281/zenodo.25673371](https://doi.org/10.5281/zenodo.25673371)。

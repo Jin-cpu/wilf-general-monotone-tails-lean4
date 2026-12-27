@@ -2,7 +2,15 @@ cff-version: 1.2.0
 title: "Monotone Low Tails in 010-Avoiding Inversion Sequences: General Theory, Lean 4 Formal Proofs, and Computational Verification"
 message: "If you reference this manuscript, Lean 4 formalization, or verification datasets, please cite this repository."
 type: software
-version: "1.0.0"
+version: "1.0.1"
+doi: "10.5281/zenodo.25673371"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25673371"
+    description: "Zenodo Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25673372"
+    description: "Zenodo Version DOI (v1.0.0 baseline)"
 date-released: "2026-12-26"
 license: MIT
 repository-code: "https://github.com/Jin-cpu/wilf-general-monotone-tails-lean4"
